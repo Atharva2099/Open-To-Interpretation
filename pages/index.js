@@ -59,31 +59,7 @@ export async function getStaticProps() {
     const slug = filename.replace(/\.md$/, '');
     const filePath = path.join(postsDirectory, filename);
     const fileContents = fs.readFileSync(filePath, 'utf8');
-    const { data, content } = matter(fileContents);
-
-    const imageSlug = slug.toLowerCase().replace(/ /g, '-');
-    const imageExtensions = ['png', 'jpg', 'jpeg', 'gif'];
-    let imagePath = '/images/default.jpg';
-
-    for (const ext of imageExtensions) {
-      const imgPath = path.join(process.cwd(), 'public', 'images', `${imageSlug}.${ext}`);
-      if (fs.existsSync(imgPath)) {
-        imagePath = `/images/${imageSlug}.${ext}`;
-        break;
-      }
-    }
-
-    if (data.image) {
-      const rawImage = String(data.image);
-      const customImgPath = path.join(
-        process.cwd(),
-        'public',
-        rawImage.startsWith('/') ? rawImage.slice(1) : `images/${rawImage}`
-      );
-      if (fs.existsSync(customImgPath)) {
-        imagePath = rawImage.startsWith('/') ? rawImage : `/images/${rawImage}`;
-      }
-    }
+    const { data } = matter(fileContents);
 
     return {
       slug,
@@ -92,12 +68,9 @@ export async function getStaticProps() {
         ? new Date(data.date).toISOString().split('T')[0]
         : new Date().toISOString().split('T')[0],
       categories: Array.isArray(data.categories) ? data.categories.map(category => String(category).trim()) : [],
-      image: imagePath,
       summary: data.summary || 'Read this post to learn more...',
       type: data.type || 'post',
-      external_url: data.external_url || null,
-      status: data.status || null,
-      content
+      external_url: data.external_url || null
     };
   });
 
@@ -158,15 +131,19 @@ export default function Home({ posts, buckets }) {
       { shallow: true }
     );
   };
+
   return (
     <Layout>
+      <h1 className="sr-only">All posts</h1>
+
       <section className="home-toolbar">
         <SearchBar onSearch={setSearchQuery} initialValue={searchQuery} />
 
-        <div className="filter-bar" role="tablist" aria-label="Post categories">
+        <nav className="filter-bar" aria-label="Filter posts by category">
           <button
             type="button"
-            className={`filter-pill ${selectedCategory === '' ? 'active' : ''}`}
+            className="filter-pill"
+            aria-pressed={selectedCategory === ''}
             onClick={() => handleCategoryChange('')}
           >
             All
@@ -175,13 +152,14 @@ export default function Home({ posts, buckets }) {
             <button
               key={bucket}
               type="button"
-              className={`filter-pill ${selectedCategory === bucket ? 'active' : ''}`}
+              className="filter-pill"
+              aria-pressed={selectedCategory === bucket}
               onClick={() => handleCategoryChange(bucket)}
             >
               {bucket}
             </button>
           ))}
-        </div>
+        </nav>
       </section>
 
       <PostGrid posts={filteredPosts} />

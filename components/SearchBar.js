@@ -38,6 +38,11 @@ export default function SearchBar({ onSearch, initialValue = '' }) {
           placeholder="Search posts, topics..."
           value={query}
           onChange={event => setQuery(event.target.value)}
+          onKeyDown={event => {
+            if (event.key === 'Escape') {
+              setQuery('');
+            }
+          }}
         />
       </div>
     </form>

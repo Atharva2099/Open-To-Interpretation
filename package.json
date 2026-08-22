@@ -10,9 +10,7 @@
     "deploy": "next build && touch out/.nojekyll"
   },
   "dependencies": {
-    "fs": "^0.0.1-security",
     "highlight.js": "^11.10.0",
-    "path": "^0.12.7",
     "next": "14.0.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",

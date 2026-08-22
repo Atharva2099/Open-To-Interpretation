@@ -1,11 +1,17 @@
 import Link from 'next/link';
 
 export default function PostGrid({ posts }) {
-  const sortedPosts = [...posts].sort((a, b) => new Date(b.date) - new Date(a.date));
+  if (posts.length === 0) {
+    return (
+      <section className="post-list post-list-empty" aria-live="polite">
+        <p>No posts match your search or filter.</p>
+      </section>
+    );
+  }
 
   return (
     <section className="post-list" aria-live="polite">
-      {sortedPosts.map(post => {
+      {posts.map(post => {
         const formattedDate = new Date(post.date).toLocaleDateString('en-US', {
           month: 'short',
           day: 'numeric',

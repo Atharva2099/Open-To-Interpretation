@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { useEffect } from 'react';
 import Layout from '../../components/Layout';
 import fs from 'fs';
 import path from 'path';
@@ -23,16 +22,6 @@ function stripLeadingH1(markdown) {
 }
 
 export default function Post({ postData }) {
-  // Add error handling for video iframes
-  useEffect(() => {
-    const iframes = document.querySelectorAll('iframe');
-    iframes.forEach(iframe => {
-      iframe.onerror = () => {
-        console.error(`Failed to load iframe: ${iframe.src}`);
-      };
-    });
-  }, []);
-
   // Format the date
   const formattedDate = new Date(postData.date).toLocaleDateString('en-US', {
     year: 'numeric',
@@ -41,7 +30,7 @@ export default function Post({ postData }) {
   });
 
   return (
-    <Layout>
+    <Layout title={postData.title} description={postData.summary || undefined}>
       <article className="blog-post">
         <header className="blog-post-header">
           <h1>{postData.title}</h1>

@@ -2,7 +2,10 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { useEffect } from 'react';
 
-export default function Layout({ children }) {
+export default function Layout({ children, title, description }) {
+  const pageTitle = title ? `${title} · 280CharsArentEnough` : '280CharsArentEnough';
+  const pageDescription = description || '280CharsArentEnough - A blog about tech, coding, and research';
+
   useEffect(() => {
     function addCopyButtons() {
       document.querySelectorAll('.code-copy-btn').forEach(button => button.remove());
@@ -25,15 +28,8 @@ export default function Layout({ children }) {
           navigator.clipboard.writeText(code)
             .then(() => {
               button.textContent = 'Copied!';
-              button.style.background = 'var(--color-magenta)';
-              button.style.color = 'var(--color-black)';
-              button.style.borderColor = 'var(--color-magenta)';
-
               setTimeout(() => {
                 button.textContent = 'Copy';
-                button.style.background = '';
-                button.style.color = '';
-                button.style.borderColor = '';
               }, 2000);
             })
             .catch(() => {
@@ -48,10 +44,9 @@ export default function Layout({ children }) {
       });
     }
 
-    const timeoutId = setTimeout(addCopyButtons, 500);
+    addCopyButtons();
 
     return () => {
-      clearTimeout(timeoutId);
       document.querySelectorAll('.code-copy-btn').forEach(button => button.remove());
     };
   }, []);
@@ -61,8 +56,11 @@ export default function Layout({ children }) {
       <Head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="description" content="280CharsArentEnough - A blog about tech, coding, and research" />
-        <title>280CharsArentEnough</title>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:type" content={title ? 'article' : 'website'} />
       </Head>
 
       <div className="site-shell">

@@ -13,11 +13,9 @@ export function createYouTubeEmbed(url) {
   return `
     <div class="video-container">
       <iframe
-        width="100%"
-        height="500"
         src="${embedUrl}"
-        title="YouTube Video"
-        frameborder="0"
+        title="YouTube video player"
+        loading="lazy"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowfullscreen
       ></iframe>

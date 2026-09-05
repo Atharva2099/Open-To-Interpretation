@@ -46,8 +46,25 @@ export default function Layout({ children, title, description }) {
 
     addCopyButtons();
 
+    function wrapTables() {
+      document.querySelectorAll('.blog-post-content table').forEach(table => {
+        if (table.parentElement?.classList.contains('table-scroll')) return;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'table-scroll';
+        wrapper.setAttribute('tabindex', '0');
+        table.parentNode.insertBefore(wrapper, table);
+        wrapper.appendChild(table);
+      });
+    }
+
+    wrapTables();
+
     return () => {
       document.querySelectorAll('.code-copy-btn').forEach(button => button.remove());
+      document.querySelectorAll('.table-scroll').forEach(wrapper => {
+        const table = wrapper.querySelector('table');
+        if (table) wrapper.replaceWith(table);
+      });
     };
   }, []);
 

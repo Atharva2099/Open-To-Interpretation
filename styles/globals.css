@@ -123,11 +123,18 @@ input:focus-visible {
 
 .brand-link {
   text-decoration: none;
+  display: block;
+  max-width: 100%;
+  text-align: center;
 }
 
 .brand-name {
   display: block;
-  margin: 0;
+  margin: 0 auto;
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: break-word;
+  word-break: break-word;
   font-family: var(--font-serif);
   font-size: clamp(2.2rem, 5vw, 3.4rem);
   font-weight: 400;
@@ -787,9 +794,14 @@ input:focus-visible {
   }
 
   .site-header-inner {
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
     text-align: center;
+  }
+
+  .brand-name {
+    font-size: clamp(1.65rem, 9vw, 2.3rem);
+    line-height: 1.1;
   }
 
   .blog-post {

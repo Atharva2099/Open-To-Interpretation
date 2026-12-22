@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Monte Carlo Simulation For N Queens Problem · Open to Interpretation</title><meta name="description" content="An experiment-driven explanation of estimating N-Queens search complexity with Monte Carlo sampling and backtracking."/><meta property="og:title" content="Monte Carlo Simulation For N Queens Problem · Open to Interpretation"/><meta property="og:description" content="An experiment-driven explanation of estimating N-Queens search complexity with Monte Carlo sampling and backtracking."/><meta property="og:type" content="article"/><meta property="og:site_name" content="Open to Interpretation"/><meta property="og:url" content="https://atharva2099.github.io/Open-To-Interpretation/posts/n-queens-monte-carlo/"/><meta property="og:image" content="https://atharva2099.github.io/Open-To-Interpretation/images/covers/n-queens-monte-carlo.jpg"/><meta name="twitter:card" content="summary_large_image"/><meta name="theme-color" content="#14100e"/><meta name="author" content="Atharva Walawalkar"/><link rel="alternate" type="application/rss+xml" title="Open to Interpretation" href="/Open-To-Interpretation/feed.xml"/><meta name="next-head-count" content="14"/><link rel="icon" sizes="48x48" href="/Open-To-Interpretation/favicon.ico"/><link rel="icon" type="image/svg+xml" href="/Open-To-Interpretation/favicon.svg"/><link rel="apple-touch-icon" href="/Open-To-Interpretation/apple-touch-icon.png"/><link rel="preload" href="/Open-To-Interpretation/_next/static/media/9f5251eb979d3d3e-s.p.woff2" as="font" type="font/woff2" crossorigin="anonymous" data-next-font="size-adjust"/><link rel="preload" href="/Open-To-Interpretation/_next/static/media/a8803dd9fdd15a53-s.p.woff2" as="font" type="font/woff2" crossorigin="anonymous" data-next-font="size-adjust"/><link rel="preload" href="/Open-To-Interpretation/_next/static/media/25b1462f79e45005-s.p.woff2" as="font" type="font/woff2" crossorigin="anonymous" data-next-font="size-adjust"/><link rel="preload" href="/Open-To-Interpretation/_next/static/media/e244d3ca994d3054-s.p.woff2" as="font" type="font/woff2" crossorigin="anonymous" data-next-font="size-adjust"/><link rel="preload" href="/Open-To-Interpretation/_next/static/media/1eedfae966de4e1c-s.p.woff2" as="font" type="font/woff2" crossorigin="anonymous" data-next-font="size-adjust"/><link rel="preload" href="/Open-To-Interpretation/_next/static/media/877bc9206c568b1e-s.p.woff2" as="font" type="font/woff2" crossorigin="anonymous" data-next-font="size-adjust"/><link rel="preload" href="/Open-To-Interpretation/_next/static/css/c28a111de2b62002.css" as="style" crossorigin=""/><link rel="stylesheet" href="/Open-To-Interpretation/_next/static/css/c28a111de2b62002.css" crossorigin="" data-n-g=""/><noscript data-n-css=""></noscript><script defer="" crossorigin="" nomodule="" src="/Open-To-Interpretation/_next/static/chunks/polyfills-c67a75d1b6f99dc8.js"></script><script src="/Open-To-Interpretation/_next/static/chunks/webpack-fe2d8740bccdc6d4.js" defer="" crossorigin=""></script><script src="/Open-To-Interpretation/_next/static/chunks/framework-2c0fa632eea9ca9a.js" defer="" crossorigin=""></script><script src="/Open-To-Interpretation/_next/static/chunks/main-dac24b88d4ae8dd6.js" defer="" crossorigin=""></script><script src="/Open-To-Interpretation/_next/static/chunks/pages/_app-7061ba6b4629d029.js" defer="" crossorigin=""></script><script src="/Open-To-Interpretation/_next/static/chunks/996-2621915a071d1e63.js" defer="" crossorigin=""></script><script src="/Open-To-Interpretation/_next/static/chunks/pages/posts/%5Bslug%5D-7ada13c538e7ad00.js" defer="" crossorigin=""></script><script src="/Open-To-Interpretation/_next/static/v6_x2Yg2ibFQFhxdgPGeS/_buildManifest.js" defer="" crossorigin=""></script><script src="/Open-To-Interpretation/_next/static/v6_x2Yg2ibFQFhxdgPGeS/_ssgManifest.js" defer="" crossorigin=""></script><style id="__jsx-2541461690">:root{--font-spectral:'__Spectral_5b064d', '__Spectral_Fallback_5b064d'}</style></head><body><div id="__next"><div class="site-shell"><div class="margin-texture" aria-hidden="true"></div><header class="site-header site-header-compact"><img class="masthead-art" src="/Open-To-Interpretation/images/masthead.webp" alt=""/><div class="container site-header-inner"><a class="brand-link" href="/Open-To-Interpretation/"><span class="brand-name">Open to Interpretation</span></a><p class="brand-tagline">notes on mechanistic interpretability</p></div></header><main class="container site-main"><article class="blog-post"><header class="blog-post-header"><h1>Monte Carlo Simulation For N Queens Problem</h1><div class="text-muted">November 28, 2024<!-- --> · <!-- -->5<!-- --> min read</div><div class="timeline-categories"><span><a class="timeline-category" href="/Open-To-Interpretation/?category=Algorithms">Algorithms</a><span class="category-separator">•</span></span><span><a class="timeline-category" href="/Open-To-Interpretation/?category=Monte%20Carlo">Monte Carlo</a><span class="category-separator">•</span></span><span><a class="timeline-category" href="/Open-To-Interpretation/?category=Backtracking">Backtracking</a></span></div><p class="blog-summary">An experiment-driven explanation of estimating N-Queens search complexity with Monte Carlo sampling and backtracking.</p></header><img class="post-hero" src="/Open-To-Interpretation/images/covers/n-queens-monte-carlo.jpg" alt="" width="1200" height="630"/><nav class="section-rail" aria-label="Sections"><a href="#introduction"><span class="section-rail-bar"></span><span class="section-rail-label">Introduction</span></a><a href="#concept-monte-carlo-method"><span class="section-rail-bar"></span><span class="section-rail-label">Concept: Monte Carlo Method</span></a><a href="#setup-and-dependencies"><span class="section-rail-bar"></span><span class="section-rail-label">Setup and Dependencies</span></a><a href="#core-function-checking-promising-positions"><span class="section-rail-bar"></span><span class="section-rail-label">Core Function: Checking Promising Positions</span></a><a href="#monte-carlo-estimation"><span class="section-rail-bar"></span><span class="section-rail-label">Monte Carlo Estimation</span></a><a href="#running-multiple-trials"><span class="section-rail-bar"></span><span class="section-rail-label">Running Multiple Trials</span></a><a href="#main-execution-and-analysis"><span class="section-rail-bar"></span><span class="section-rail-label">Main Execution and Analysis</span></a><a href="#initial-simulation-results"><span class="section-rail-bar"></span><span class="section-rail-label">Initial Simulation Results</span></a><a href="#results-analysis"><span class="section-rail-bar"></span><span class="section-rail-label">Results Analysis</span></a><a href="#conclusion"><span class="section-rail-bar"></span><span class="section-rail-label">Conclusion</span></a><a href="#plots-for-4-8-12-and-14-queens-problem-on-a-log-scale"><span class="section-rail-bar"></span><span class="section-rail-label">Plots for 4, 8, 12 and 14 Queens problem on a Log scale</span></a><a href="#complexity-analysis-results"><span class="section-rail-bar"></span><span class="section-rail-label">Complexity Analysis Results</span></a></nav><details class="toc"><summary>Contents</summary><ol><li><a href="#introduction">Introduction</a></li><li><a href="#concept-monte-carlo-method">Concept: Monte Carlo Method</a></li><li><a href="#setup-and-dependencies">Setup and Dependencies</a></li><li><a href="#core-function-checking-promising-positions">Core Function: Checking Promising Positions</a></li><li><a href="#monte-carlo-estimation">Monte Carlo Estimation</a></li><li><a href="#running-multiple-trials">Running Multiple Trials</a></li><li><a href="#main-execution-and-analysis">Main Execution and Analysis</a></li><li><a href="#initial-simulation-results">Initial Simulation Results</a></li><li><a href="#results-analysis">Results Analysis</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#plots-for-4-8-12-and-14-queens-problem-on-a-log-scale">Plots for 4, 8, 12 and 14 Queens problem on a Log scale</a></li><li><a href="#complexity-analysis-results">Complexity Analysis Results</a></li></ol></details><div class="blog-post-content"><h2 id="introduction">Introduction <a class="heading-anchor" href="#introduction" aria-label="Link to this section">#</a></h2>
+<p>The N-Queens problem is a classic chess puzzle where we need to place N queens on an N×N chessboard such that no two queens threaten each other. A Monte Carlo simulation can help us estimate the complexity of solving this problem using backtracking.</p>
+<h2 id="concept-monte-carlo-method">Concept: Monte Carlo Method <a class="heading-anchor" href="#concept-monte-carlo-method" aria-label="Link to this section">#</a></h2>
+<p>Monte Carlo methods use random sampling to obtain numerical results. In our case, we:</p>
+<ol>
+<li>Randomly explore paths in the state space tree</li>
+<li>Count nodes visited and promising positions</li>
+<li>Estimate total complexity through multiple trials</li>
+</ol>
+<h2 id="setup-and-dependencies">Setup and Dependencies <a class="heading-anchor" href="#setup-and-dependencies" aria-label="Link to this section">#</a></h2>
+<pre class="hljs"><code>
+<span class="hljs-keyword">import</span> random
+<span class="hljs-keyword">import</span> time
+<span class="hljs-keyword">from</span> statistics <span class="hljs-keyword">import</span> mean, stdev
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+</code></pre>
+<h2 id="core-function-checking-promising-positions">Core Function: Checking Promising Positions <a class="heading-anchor" href="#core-function-checking-promising-positions" aria-label="Link to this section">#</a></h2>
+<p>We need to determine if a queen placement is valid (promising) by checking:</p>
+<ul>
+<li>No queen in the same column</li>
+<li>No queen in the diagonals</li>
+</ul>
+<pre class="hljs"><code>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">promising</span>(<span class="hljs-params">i, j, col</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Check if placing a queen at position (i,j) is promising&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(i):
+        <span class="hljs-keyword">if</span> (col[k] == j <span class="hljs-keyword">or</span> <span class="hljs-built_in">abs</span>(col[k] - j) == <span class="hljs-built_in">abs</span>(k - i)):
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+
+</code></pre>
+<h2 id="monte-carlo-estimation">Monte Carlo Estimation <a class="heading-anchor" href="#monte-carlo-estimation" aria-label="Link to this section">#</a></h2>
+<p>The estimation process:</p>
+<ol>
+<li>Start from root node</li>
+<li>At each level:
+<ul>
+<li>Count total nodes</li>
+<li>Find promising positions</li>
+<li>Randomly select one promising child</li>
+</ul>
+</li>
+<li>Continue until no promising children or board is full</li>
+</ol>
+<pre class="hljs"><code>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">monte_carlo_estimate</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-string">&quot;&quot;&quot;
+    Perform one Monte Carlo estimation for n-Queens problem
+    Returns tuple of (total_nodes, promising_nodes)
+    &quot;&quot;&quot;</span>
+    col = [-<span class="hljs-number">1</span>] * n
+    total_nodes = <span class="hljs-number">1</span>    <span class="hljs-comment"># Root node</span>
+    promising_nodes = <span class="hljs-number">1</span>  <span class="hljs-comment"># Root is promising</span>
+    m = <span class="hljs-number">1</span>
+    mprod = <span class="hljs-number">1</span>
+    i = <span class="hljs-number">0</span>
+    
+    <span class="hljs-keyword">while</span> m != <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> i != n:
+        mprod = mprod * m
+        current_level_nodes = mprod * n
+        total_nodes += current_level_nodes
+        
+        <span class="hljs-comment"># Find promising children at current level</span>
+        m = <span class="hljs-number">0</span>
+        prom_children = []
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+            <span class="hljs-keyword">if</span> promising(i, j, col):
+                m += <span class="hljs-number">1</span>
+                prom_children.append(j)
+        
+        promising_nodes += m * mprod
+        
+        <span class="hljs-keyword">if</span> m != <span class="hljs-number">0</span>:
+            j = random.choice(prom_children)
+            col[i] = j
+            i += <span class="hljs-number">1</span>
+    
+    <span class="hljs-keyword">return</span> (total_nodes, promising_nodes)
+
+</code></pre>
+<h2 id="running-multiple-trials">Running Multiple Trials <a class="heading-anchor" href="#running-multiple-trials" aria-label="Link to this section">#</a></h2>
+<p>To get reliable estimates, we run multiple trials and collect statistics:</p>
+<ul>
+<li>Mean values</li>
+<li>Standard deviation</li>
+<li>Min/Max values</li>
+<li>Execution time</li>
+</ul>
+<pre class="hljs"><code>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">run_monte_carlo_simulation</span>(<span class="hljs-params">n, num_trials=<span class="hljs-number">100</span></span>):
+    <span class="hljs-string">&quot;&quot;&quot;Run multiple Monte Carlo simulations and analyze results&quot;&quot;&quot;</span>
+    total_estimates = []
+    promising_estimates = []
+    start_time = time.time()
+    
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(num_trials):
+        estimate_result = monte_carlo_estimate(n)
+        total_estimates.append(estimate_result[<span class="hljs-number">0</span>])
+        promising_estimates.append(estimate_result[<span class="hljs-number">1</span>])
+    
+    execution_time = time.time() - start_time
+    
+    <span class="hljs-keyword">return</span> {
+        <span class="hljs-string">&#x27;total_nodes&#x27;</span>: {
+            <span class="hljs-string">&#x27;mean&#x27;</span>: mean(total_estimates),
+            <span class="hljs-string">&#x27;std_dev&#x27;</span>: stdev(total_estimates),
+            <span class="hljs-string">&#x27;min&#x27;</span>: <span class="hljs-built_in">min</span>(total_estimates),
+            <span class="hljs-string">&#x27;max&#x27;</span>: <span class="hljs-built_in">max</span>(total_estimates)
+        },
+        <span class="hljs-string">&#x27;promising_nodes&#x27;</span>: {
+            <span class="hljs-string">&#x27;mean&#x27;</span>: mean(promising_estimates),
+            <span class="hljs-string">&#x27;std_dev&#x27;</span>: stdev(promising_estimates),
+            <span class="hljs-string">&#x27;min&#x27;</span>: <span class="hljs-built_in">min</span>(promising_estimates),
+            <span class="hljs-string">&#x27;max&#x27;</span>: <span class="hljs-built_in">max</span>(promising_estimates)
+        },
+        <span class="hljs-string">&#x27;execution_time&#x27;</span>: execution_time,
+        <span class="hljs-string">&#x27;num_trials&#x27;</span>: num_trials,
+        <span class="hljs-string">&#x27;raw_promising&#x27;</span>: promising_estimates
+    }
+
+</code></pre>
+<h2 id="main-execution-and-analysis">Main Execution and Analysis <a class="heading-anchor" href="#main-execution-and-analysis" aria-label="Link to this section">#</a></h2>
+<p>Here we:</p>
+<ol>
+<li>Run simulations with different trial sizes</li>
+<li>Collect and display statistics</li>
+<li>Compare with professor’s values</li>
+<li>Calculate overall averages</li>
+</ol>
+<pre class="hljs"><code>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    n = <span class="hljs-number">12</span>  <span class="hljs-comment"># Board size</span>
+    num_trials = [<span class="hljs-number">100</span>, <span class="hljs-number">500</span>, <span class="hljs-number">1000</span>]
+    random.seed(<span class="hljs-number">123</span>)  <span class="hljs-comment"># For reproducibility</span>
+    
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;\nMonte Carlo Simulation for <span class="hljs-subst">{n}</span>-Queens Problem&quot;</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;=&quot;</span> * <span class="hljs-number">60</span>)
+    
+    all_promising_values = []
+    
+    <span class="hljs-keyword">for</span> trials <span class="hljs-keyword">in</span> num_trials:
+        results = run_monte_carlo_simulation(n, trials)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;\nResults for <span class="hljs-subst">{trials}</span> trials:&quot;</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;\nTotal Nodes:&quot;</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Average: <span class="hljs-subst">{results[<span class="hljs-string">&#x27;total_nodes&#x27;</span>][<span class="hljs-string">&#x27;mean&#x27;</span>]:<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Standard deviation: <span class="hljs-subst">{results[<span class="hljs-string">&#x27;total_nodes&#x27;</span>][<span class="hljs-string">&#x27;std_dev&#x27;</span>]:<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Min: <span class="hljs-subst">{results[<span class="hljs-string">&#x27;total_nodes&#x27;</span>][<span class="hljs-string">&#x27;min&#x27;</span>]:<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Max: <span class="hljs-subst">{results[<span class="hljs-string">&#x27;total_nodes&#x27;</span>][<span class="hljs-string">&#x27;max&#x27;</span>]:<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+        
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;\nPromising Nodes:&quot;</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Average: <span class="hljs-subst">{results[<span class="hljs-string">&#x27;promising_nodes&#x27;</span>][<span class="hljs-string">&#x27;mean&#x27;</span>]:<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Standard deviation: <span class="hljs-subst">{results[<span class="hljs-string">&#x27;promising_nodes&#x27;</span>][<span class="hljs-string">&#x27;std_dev&#x27;</span>]:<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Min: <span class="hljs-subst">{results[<span class="hljs-string">&#x27;promising_nodes&#x27;</span>][<span class="hljs-string">&#x27;min&#x27;</span>]:<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Max: <span class="hljs-subst">{results[<span class="hljs-string">&#x27;promising_nodes&#x27;</span>][<span class="hljs-string">&#x27;max&#x27;</span>]:<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+        
+        all_promising_values.extend(results[<span class="hljs-string">&#x27;raw_promising&#x27;</span>])
+    
+    <span class="hljs-comment"># Overall statistics</span>
+    total_runs = <span class="hljs-built_in">sum</span>(num_trials)
+    overall_mean = mean(all_promising_values)
+    overall_std = stdev(all_promising_values)
+    
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;\nOverall Statistics:&quot;</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Total runs: <span class="hljs-subst">{total_runs}</span>&quot;</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Overall mean promising nodes: <span class="hljs-subst">{overall_mean:<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Overall standard deviation: <span class="hljs-subst">{overall_std:<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+    
+    <span class="hljs-comment"># Compare with professor&#x27;s value</span>
+    professors_value = <span class="hljs-number">856000</span>
+    percentage_diff = ((overall_mean - professors_value) / professors_value) * <span class="hljs-number">100</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;\nPercentage difference from professor&#x27;s value: <span class="hljs-subst">{percentage_diff:<span class="hljs-number">.2</span>f}</span>%&quot;</span>)
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    main()
+
+</code></pre>
+<h2 id="initial-simulation-results">Initial Simulation Results <a class="heading-anchor" href="#initial-simulation-results" aria-label="Link to this section">#</a></h2>
+<figure><a class="image-link" href="/Open-To-Interpretation/images/n-simulation-result.png" target="_blank" rel="noreferrer"><img src="/Open-To-Interpretation/images/n-simulation-result.png" alt="Simulation Results" width="1189" height="790" /></a></figure>
+<h2 id="results-analysis">Results Analysis <a class="heading-anchor" href="#results-analysis" aria-label="Link to this section">#</a></h2>
+<p>When we run this simulation for n=12:</p>
+<ol>
+<li>Our estimates are close to the professor’s values:
+<ul>
+<li>Professor’s value: 8.56 × 10^5</li>
+<li>Our estimated value: ~8.70 × 10^5 (within 2% difference)</li>
+</ul>
+</li>
+<li>The standard deviation shows the variability of the Monte Carlo method</li>
+<li>Larger numbers of trials generally give more stable results</li>
+</ol>
+<h2 id="conclusion">Conclusion <a class="heading-anchor" href="#conclusion" aria-label="Link to this section">#</a></h2>
+<p>The Monte Carlo simulation effectively estimates the complexity of the N-Queens problem:</p>
+<ul>
+<li>Provides good approximations of node counts</li>
+<li>Much faster than exhaustive counting</li>
+<li>Helps understand the scale of the problem</li>
+<li>Results align well with theoretical expectations</li>
+</ul>
+<h2 id="plots-for-4-8-12-and-14-queens-problem-on-a-log-scale">Plots for 4, 8, 12 and 14 Queens problem on a Log scale <a class="heading-anchor" href="#plots-for-4-8-12-and-14-queens-problem-on-a-log-scale" aria-label="Link to this section">#</a></h2>
+<p>Analysisng the data:</p>
+<pre class="hljs"><code>
+	<span class="hljs-keyword">def</span> <span class="hljs-title function_">analyze_complexity</span>(<span class="hljs-params">n_values, trials_per_n=<span class="hljs-number">1000</span></span>):
+	
+	<span class="hljs-string">&quot;&quot;&quot;Analyze time complexity for different values of n&quot;&quot;&quot;</span>
+	
+	total_nodes_avg = []
+	
+	promising_nodes_avg = []
+	
+	execution_times = []
+	
+	<span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> n_values:
+	
+	start_time = time.time()
+	
+	trial_totals = []
+	
+	trial_promising = []
+	
+	<span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(trials_per_n):
+	
+	total, promising = monte_carlo_estimate(n)
+	
+	trial_totals.append(total)
+	
+	trial_promising.append(promising)
+	
+	exec_time = time.time() - start_time
+	
+	total_nodes_avg.append(mean(trial_totals))
+	
+	promising_nodes_avg.append(mean(trial_promising))
+	
+	execution_times.append(exec_time)
+	
+	<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;\nResults for n=<span class="hljs-subst">{n}</span>:&quot;</span>)
+	
+	<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Average Total Nodes: <span class="hljs-subst">{mean(trial_totals):,<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+	
+	<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Average Promising Nodes: <span class="hljs-subst">{mean(trial_promising):,<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+	
+	<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Execution Time: <span class="hljs-subst">{exec_time:<span class="hljs-number">.4</span>f}</span> seconds&quot;</span>)
+	
+	<span class="hljs-keyword">return</span> total_nodes_avg, promising_nodes_avg, execution_times
+</code></pre>
+<p>Plotting the graphs:</p>
+<pre class="hljs"><code>	<span class="hljs-keyword">def</span> <span class="hljs-title function_">plot_complexity_analysis</span>(<span class="hljs-params">n_values, total_nodes, promising_nodes, times</span>):
+	
+	fig, (ax1, ax2) = plt.subplots(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, figsize=(<span class="hljs-number">15</span>, <span class="hljs-number">6</span>))
+	
+	<span class="hljs-comment"># Plot 1: Nodes vs N (log scale)</span>
+	
+	ax1.plot(n_values, total_nodes, <span class="hljs-string">&#x27;b-o&#x27;</span>, label=<span class="hljs-string">&#x27;Total Nodes&#x27;</span>)
+	
+	ax1.plot(n_values, promising_nodes, <span class="hljs-string">&#x27;g-o&#x27;</span>, label=<span class="hljs-string">&#x27;Promising Nodes&#x27;</span>)
+	
+	ax1.set_yscale(<span class="hljs-string">&#x27;log&#x27;</span>)
+	
+	ax1.set_title(<span class="hljs-string">&#x27;Growth of Nodes with N\n(Log Scale)&#x27;</span>, fontsize=<span class="hljs-number">12</span>)
+	
+	ax1.set_xlabel(<span class="hljs-string">&#x27;N (Board Size)&#x27;</span>, fontsize=<span class="hljs-number">10</span>)
+	
+	ax1.set_ylabel(<span class="hljs-string">&#x27;Number of Nodes (log scale)&#x27;</span>, fontsize=<span class="hljs-number">10</span>)
+	
+	ax1.grid(<span class="hljs-literal">True</span>, alpha=<span class="hljs-number">0.3</span>)
+	
+	ax1.legend()
+	
+	<span class="hljs-comment"># Plot 2: Execution Time vs N</span>
+	
+	ax2.plot(n_values, times, <span class="hljs-string">&#x27;r-o&#x27;</span>, label=<span class="hljs-string">&#x27;Execution Time&#x27;</span>)
+	
+	ax2.set_title(<span class="hljs-string">&#x27;Execution Time vs N&#x27;</span>, fontsize=<span class="hljs-number">12</span>)
+	
+	ax2.set_xlabel(<span class="hljs-string">&#x27;N (Board Size)&#x27;</span>, fontsize=<span class="hljs-number">10</span>)
+	
+	ax2.set_ylabel(<span class="hljs-string">&#x27;Time (seconds)&#x27;</span>, fontsize=<span class="hljs-number">10</span>)
+	
+	ax2.grid(<span class="hljs-literal">True</span>, alpha=<span class="hljs-number">0.3</span>)
+	
+	plt.tight_layout()
+	
+	plt.show()
+</code></pre>
+<p>Main Function:</p>
+<pre class="hljs"><code>	<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+	
+	random.seed(<span class="hljs-number">123</span>)
+	
+	n_values = [<span class="hljs-number">4</span>, <span class="hljs-number">8</span>, <span class="hljs-number">12</span>, <span class="hljs-number">14</span>] <span class="hljs-comment"># Different board sizes</span>
+	
+	<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Analyzing time complexity for N-Queens problem&quot;</span>)
+	
+	<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;=&quot;</span> * <span class="hljs-number">60</span>)
+	
+	total_nodes, promising_nodes, exec_times = analyze_complexity(n_values)
+	
+	plot_complexity_analysis(n_values, total_nodes, promising_nodes, exec_times)
+	
+	  
+	
+	<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+	
+	main()
+
+</code></pre>
+<h2 id="complexity-analysis-results">Complexity Analysis Results <a class="heading-anchor" href="#complexity-analysis-results" aria-label="Link to this section">#</a></h2>
+<figure><a class="image-link" href="/Open-To-Interpretation/images/n-queen-plot.png" target="_blank" rel="noreferrer"><img src="/Open-To-Interpretation/images/n-queen-plot.png" alt="Complexity Analysis" width="1489" height="590" loading="lazy" /></a></figure>
+<hr>
+<p>GitHub: <a href="https://github.com/Atharva2099">@FullMLAlchemist</a>
+Twitter: <a href="https://x.com/attharave">@Attharave</a></p>
+</div><footer class="blog-post-footer"><nav class="post-nav" aria-label="More posts"><a href="/Open-To-Interpretation/posts/easyquizzes/"><span>Older</span>EasyQuizzes AI Powered Flashcard Generator</a><a class="post-nav-newer" href="/Open-To-Interpretation/posts/trip-ai/"><span>Newer</span>Getting Started with Trip AI Your LLM Powered Travel Companion</a></nav><a class="back-link" href="/Open-To-Interpretation/">All posts</a></footer></article></main><footer class="site-footer"><div class="container site-footer-inner"><p class="footer-copy">© <!-- -->2026<!-- --> <!-- -->Atharva Walawalkar</p><nav class="footer-links" aria-label="External links"><a href="/Open-To-Interpretation/about/">About</a><a href="/Open-To-Interpretation/feed.xml">RSS</a><a href="https://github.com/Atharva2099" target="_blank" rel="noreferrer">GitHub</a><a href="https://huggingface.co/Atharva2099" target="_blank" rel="noreferrer">HuggingFace</a><a href="https://atharva2099.github.io" target="_blank" rel="noreferrer">Portfolio</a></nav></div></footer></div></div><script id="__NEXT_DATA__" type="application/json" crossorigin="">{"props":{"pageProps":{"postData":{"slug":"n-queens-monte-carlo","title":"Monte Carlo Simulation For N Queens Problem","date":"2024-11-28","categories":["Algorithms","Monte Carlo","Backtracking"],"summary":"An experiment-driven explanation of estimating N-Queens search complexity with Monte Carlo sampling and backtracking.","image":"/images/covers/n-queens-monte-carlo.jpg","cover":"/images/covers/n-queens-monte-carlo-thumb.webp","external_url":null,"wip":false,"minutes":5,"htmlContent":"\u003ch2 id=\"introduction\"\u003eIntroduction \u003ca class=\"heading-anchor\" href=\"#introduction\" aria-label=\"Link to this section\"\u003e#\u003c/a\u003e\u003c/h2\u003e\n\u003cp\u003eThe N-Queens problem is a classic chess puzzle where we need to place N queens on an N×N chessboard such that no two queens threaten each other. A Monte Carlo simulation can help us estimate the complexity of solving this problem using backtracking.\u003c/p\u003e\n\u003ch2 id=\"concept-monte-carlo-method\"\u003eConcept: Monte Carlo Method \u003ca class=\"heading-anchor\" href=\"#concept-monte-carlo-method\" aria-label=\"Link to this section\"\u003e#\u003c/a\u003e\u003c/h2\u003e\n\u003cp\u003eMonte Carlo methods use random sampling to obtain numerical results. In our case, we:\u003c/p\u003e\n\u003col\u003e\n\u003cli\u003eRandomly explore paths in the state space tree\u003c/li\u003e\n\u003cli\u003eCount nodes visited and promising positions\u003c/li\u003e\n\u003cli\u003eEstimate total complexity through multiple trials\u003c/li\u003e\n\u003c/ol\u003e\n\u003ch2 id=\"setup-and-dependencies\"\u003eSetup and Dependencies \u003ca class=\"heading-anchor\" href=\"#setup-and-dependencies\" aria-label=\"Link to this section\"\u003e#\u003c/a\u003e\u003c/h2\u003e\n\u003cpre class=\"hljs\"\u003e\u003ccode\u003e\n\u003cspan class=\"hljs-keyword\"\u003eimport\u003c/span\u003e random\n\u003cspan class=\"hljs-keyword\"\u003eimport\u003c/span\u003e time\n\u003cspan class=\"hljs-keyword\"\u003efrom\u003c/span\u003e statistics \u003cspan class=\"hljs-keyword\"\u003eimport\u003c/span\u003e mean, stdev\n\u003cspan class=\"hljs-keyword\"\u003eimport\u003c/span\u003e numpy \u003cspan class=\"hljs-keyword\"\u003eas\u003c/span\u003e np\n\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2 id=\"core-function-checking-promising-positions\"\u003eCore Function: Checking Promising Positions \u003ca class=\"heading-anchor\" href=\"#core-function-checking-promising-positions\" aria-label=\"Link to this section\"\u003e#\u003c/a\u003e\u003c/h2\u003e\n\u003cp\u003eWe need to determine if a queen placement is valid (promising) by checking:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003eNo queen in the same column\u003c/li\u003e\n\u003cli\u003eNo queen in the diagonals\u003c/li\u003e\n\u003c/ul\u003e\n\u003cpre class=\"hljs\"\u003e\u003ccode\u003e\n\u003cspan class=\"hljs-keyword\"\u003edef\u003c/span\u003e \u003cspan class=\"hljs-title function_\"\u003epromising\u003c/span\u003e(\u003cspan class=\"hljs-params\"\u003ei, j, col\u003c/span\u003e):\n    \u003cspan class=\"hljs-string\"\u003e\u0026quot;\u0026quot;\u0026quot;Check if placing a queen at position (i,j) is promising\u0026quot;\u0026quot;\u0026quot;\u003c/span\u003e\n    \u003cspan class=\"hljs-keyword\"\u003efor\u003c/span\u003e k \u003cspan class=\"hljs-keyword\"\u003ein\u003c/span\u003e \u003cspan class=\"hljs-built_in\"\u003erange\u003c/span\u003e(i):\n        \u003cspan class=\"hljs-keyword\"\u003eif\u003c/span\u003e (col[k] == j \u003cspan class=\"hljs-keyword\"\u003eor\u003c/span\u003e \u003cspan class=\"hljs-built_in\"\u003eabs\u003c/span\u003e(col[k] - j) == \u003cspan class=\"hljs-built_in\"\u003eabs\u003c/span\u003e(k - i)):\n            \u003cspan class=\"hljs-keyword\"\u003ereturn\u003c/span\u003e \u003cspan class=\"hljs-literal\"\u003eFalse\u003c/span\u003e\n    \u003cspan class=\"hljs-keyword\"\u003ereturn\u003c/span\u003e \u003cspan class=\"hljs-literal\"\u003eTrue\u003c/span\u003e\n\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2 id=\"monte-carlo-estimation\"\u003eMonte Carlo Estimation \u003ca class=\"heading-anchor\" href=\"#monte-carlo-estimation\" aria-label=\"Link to this section\"\u003e#\u003c/a\u003e\u003c/h2\u003e\n\u003cp\u003eThe estimation process:\u003c/p\u003e\n\u003col\u003e\n\u003cli\u003eStart from root node\u003c/li\u003e\n\u003cli\u003eAt each level:\n\u003cul\u003e\n\u003cli\u003eCount total nodes\u003c/li\u003e\n\u003cli\u003eFind promising positions\u003c/li\u003e\n\u003cli\u003eRandomly select one promising child\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eContinue until no promising children or board is full\u003c/li\u003e\n\u003c/ol\u003e\n\u003cpre class=\"hljs\"\u003e\u003ccode\u003e\n\u003cspan class=\"hljs-keyword\"\u003edef\u003c/span\u003e \u003cspan class=\"hljs-title function_\"\u003emonte_carlo_estimate\u003c/span\u003e(\u003cspan class=\"hljs-params\"\u003en\u003c/span\u003e):\n    \u003cspan class=\"hljs-string\"\u003e\u0026quot;\u0026quot;\u0026quot;\n    Perform one Monte Carlo estimation for n-Queens problem\n    Returns tuple of (total_nodes, promising_nodes)\n    \u0026quot;\u0026quot;\u0026quot;\u003c/span\u003e\n    col = [-\u003cspan class=\"hljs-number\"\u003e1\u003c/span\u003e] * n\n    total_nodes = \u003cspan class=\"hljs-number\"\u003e1\u003c/span\u003e    \u003cspan class=\"hljs-comment\"\u003e# Root node\u003c/span\u003e\n    promising_nodes = \u003cspan class=\"hljs-number\"\u003e1\u003c/span\u003e  \u003cspan class=\"hljs-comment\"\u003e# Root is promising\u003c/span\u003e\n    m = \u003cspan class=\"hljs-number\"\u003e1\u003c/span\u003e\n    mprod = \u003cspan class=\"hljs-number\"\u003e1\u003c/span\u003e\n    i = \u003cspan class=\"hljs-number\"\u003e0\u003c/span\u003e\n    \n    \u003cspan class=\"hljs-keyword\"\u003ewhile\u003c/span\u003e m != \u003cspan class=\"hljs-number\"\u003e0\u003c/span\u003e \u003cspan class=\"hljs-keyword\"\u003eand\u003c/span\u003e i != n:\n        mprod = mprod * m\n        current_level_nodes = mprod * n\n        total_nodes += current_level_nodes\n        \n        \u003cspan class=\"hljs-comment\"\u003e# Find promising children at current level\u003c/span\u003e\n        m = \u003cspan class=\"hljs-number\"\u003e0\u003c/span\u003e\n        prom_children = []\n        \u003cspan class=\"hljs-keyword\"\u003efor\u003c/span\u003e j \u003cspan class=\"hljs-keyword\"\u003ein\u003c/span\u003e \u003cspan class=\"hljs-built_in\"\u003erange\u003c/span\u003e(n):\n            \u003cspan class=\"hljs-keyword\"\u003eif\u003c/span\u003e promising(i, j, col):\n                m += \u003cspan class=\"hljs-number\"\u003e1\u003c/span\u003e\n                prom_children.append(j)\n        \n        promising_nodes += m * mprod\n        \n        \u003cspan class=\"hljs-keyword\"\u003eif\u003c/span\u003e m != \u003cspan class=\"hljs-number\"\u003e0\u003c/span\u003e:\n            j = random.choice(prom_children)\n            col[i] = j\n            i += \u003cspan class=\"hljs-number\"\u003e1\u003c/span\u003e\n    \n    \u003cspan class=\"hljs-keyword\"\u003ereturn\u003c/span\u003e (total_nodes, promising_nodes)\n\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2 id=\"running-multiple-trials\"\u003eRunning Multiple Trials \u003ca class=\"heading-anchor\" href=\"#running-multiple-trials\" aria-label=\"Link to this section\"\u003e#\u003c/a\u003e\u003c/h2\u003e\n\u003cp\u003eTo get reliable estimates, we run multiple trials and collect statistics:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003eMean values\u003c/li\u003e\n\u003cli\u003eStandard deviation\u003c/li\u003e\n\u003cli\u003eMin/Max values\u003c/li\u003e\n\u003cli\u003eExecution time\u003c/li\u003e\n\u003c/ul\u003e\n\u003cpre class=\"hljs\"\u003e\u003ccode\u003e\n\u003cspan class=\"hljs-keyword\"\u003edef\u003c/span\u003e \u003cspan class=\"hljs-title function_\"\u003erun_monte_carlo_simulation\u003c/span\u003e(\u003cspan class=\"hljs-params\"\u003en, num_trials=\u003cspan class=\"hljs-number\"\u003e100\u003c/span\u003e\u003c/span\u003e):\n    \u003cspan class=\"hljs-string\"\u003e\u0026quot;\u0026quot;\u0026quot;Run multiple Monte Carlo simulations and analyze results\u0026quot;\u0026quot;\u0026quot;\u003c/span\u003e\n    total_estimates = []\n    promising_estimates = []\n    start_time = time.time()\n    \n    \u003cspan class=\"hljs-keyword\"\u003efor\u003c/span\u003e _ \u003cspan class=\"hljs-keyword\"\u003ein\u003c/span\u003e \u003cspan class=\"hljs-built_in\"\u003erange\u003c/span\u003e(num_trials):\n        estimate_result = monte_carlo_estimate(n)\n        total_estimates.append(estimate_result[\u003cspan class=\"hljs-number\"\u003e0\u003c/span\u003e])\n        promising_estimates.append(estimate_result[\u003cspan class=\"hljs-number\"\u003e1\u003c/span\u003e])\n    \n    execution_time = time.time() - start_time\n    \n    \u003cspan class=\"hljs-keyword\"\u003ereturn\u003c/span\u003e {\n        \u003cspan class=\"hljs-string\"\u003e\u0026#x27;total_nodes\u0026#x27;\u003c/span\u003e: {\n            \u003cspan class=\"hljs-string\"\u003e\u0026#x27;mean\u0026#x27;\u003c/span\u003e: mean(total_estimates),\n            \u003cspan class=\"hljs-string\"\u003e\u0026#x27;std_dev\u0026#x27;\u003c/span\u003e: stdev(total_estimates),\n            \u003cspan class=\"hljs-string\"\u003e\u0026#x27;min\u0026#x27;\u003c/span\u003e: \u003cspan class=\"hljs-built_in\"\u003emin\u003c/span\u003e(total_estimates),\n            \u003cspan class=\"hljs-string\"\u003e\u0026#x27;max\u0026#x27;\u003c/span\u003e: \u003cspan class=\"hljs-built_in\"\u003emax\u003c/span\u003e(total_estimates)\n        },\n        \u003cspan class=\"hljs-string\"\u003e\u0026#x27;promising_nodes\u0026#x27;\u003c/span\u003e: {\n            \u003cspan class=\"hljs-string\"\u003e\u0026#x27;mean\u0026#x27;\u003c/span\u003e: mean(promising_estimates),\n            \u003cspan class=\"hljs-string\"\u003e\u0026#x27;std_dev\u0026#x27;\u003c/span\u003e: stdev(promising_estimates),\n            \u003cspan class=\"hljs-string\"\u003e\u0026#x27;min\u0026#x27;\u003c/span\u003e: \u003cspan class=\"hljs-built_in\"\u003emin\u003c/span\u003e(promising_estimates),\n            \u003cspan class=\"hljs-string\"\u003e\u0026#x27;max\u0026#x27;\u003c/span\u003e: \u003cspan class=\"hljs-built_in\"\u003emax\u003c/span\u003e(promising_estimates)\n        },\n        \u003cspan class=\"hljs-string\"\u003e\u0026#x27;execution_time\u0026#x27;\u003c/span\u003e: execution_time,\n        \u003cspan class=\"hljs-string\"\u003e\u0026#x27;num_trials\u0026#x27;\u003c/span\u003e: num_trials,\n        \u003cspan class=\"hljs-string\"\u003e\u0026#x27;raw_promising\u0026#x27;\u003c/span\u003e: promising_estimates\n    }\n\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2 id=\"main-execution-and-analysis\"\u003eMain Execution and Analysis \u003ca class=\"heading-anchor\" href=\"#main-execution-and-analysis\" aria-label=\"Link to this section\"\u003e#\u003c/a\u003e\u003c/h2\u003e\n\u003cp\u003eHere we:\u003c/p\u003e\n\u003col\u003e\n\u003cli\u003eRun simulations with different trial sizes\u003c/li\u003e\n\u003cli\u003eCollect and display statistics\u003c/li\u003e\n\u003cli\u003eCompare with professor’s values\u003c/li\u003e\n\u003cli\u003eCalculate overall averages\u003c/li\u003e\n\u003c/ol\u003e\n\u003cpre class=\"hljs\"\u003e\u003ccode\u003e\n\u003cspan class=\"hljs-keyword\"\u003edef\u003c/span\u003e \u003cspan class=\"hljs-title function_\"\u003emain\u003c/span\u003e():\n    n = \u003cspan class=\"hljs-number\"\u003e12\u003c/span\u003e  \u003cspan class=\"hljs-comment\"\u003e# Board size\u003c/span\u003e\n    num_trials = [\u003cspan class=\"hljs-number\"\u003e100\u003c/span\u003e, \u003cspan class=\"hljs-number\"\u003e500\u003c/span\u003e, \u003cspan class=\"hljs-number\"\u003e1000\u003c/span\u003e]\n    random.seed(\u003cspan class=\"hljs-number\"\u003e123\u003c/span\u003e)  \u003cspan class=\"hljs-comment\"\u003e# For reproducibility\u003c/span\u003e\n    \n    \u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003ef\u0026quot;\\nMonte Carlo Simulation for \u003cspan class=\"hljs-subst\"\u003e{n}\u003c/span\u003e-Queens Problem\u0026quot;\u003c/span\u003e)\n    \u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003e\u0026quot;=\u0026quot;\u003c/span\u003e * \u003cspan class=\"hljs-number\"\u003e60\u003c/span\u003e)\n    \n    all_promising_values = []\n    \n    \u003cspan class=\"hljs-keyword\"\u003efor\u003c/span\u003e trials \u003cspan class=\"hljs-keyword\"\u003ein\u003c/span\u003e num_trials:\n        results = run_monte_carlo_simulation(n, trials)\n        \u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003ef\u0026quot;\\nResults for \u003cspan class=\"hljs-subst\"\u003e{trials}\u003c/span\u003e trials:\u0026quot;\u003c/span\u003e)\n        \u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003e\u0026quot;\\nTotal Nodes:\u0026quot;\u003c/span\u003e)\n        \u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003ef\u0026quot;Average: \u003cspan class=\"hljs-subst\"\u003e{results[\u003cspan class=\"hljs-string\"\u003e\u0026#x27;total_nodes\u0026#x27;\u003c/span\u003e][\u003cspan class=\"hljs-string\"\u003e\u0026#x27;mean\u0026#x27;\u003c/span\u003e]:\u003cspan class=\"hljs-number\"\u003e.2\u003c/span\u003ef}\u003c/span\u003e\u0026quot;\u003c/span\u003e)\n        \u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003ef\u0026quot;Standard deviation: \u003cspan class=\"hljs-subst\"\u003e{results[\u003cspan class=\"hljs-string\"\u003e\u0026#x27;total_nodes\u0026#x27;\u003c/span\u003e][\u003cspan class=\"hljs-string\"\u003e\u0026#x27;std_dev\u0026#x27;\u003c/span\u003e]:\u003cspan class=\"hljs-number\"\u003e.2\u003c/span\u003ef}\u003c/span\u003e\u0026quot;\u003c/span\u003e)\n        \u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003ef\u0026quot;Min: \u003cspan class=\"hljs-subst\"\u003e{results[\u003cspan class=\"hljs-string\"\u003e\u0026#x27;total_nodes\u0026#x27;\u003c/span\u003e][\u003cspan class=\"hljs-string\"\u003e\u0026#x27;min\u0026#x27;\u003c/span\u003e]:\u003cspan class=\"hljs-number\"\u003e.2\u003c/span\u003ef}\u003c/span\u003e\u0026quot;\u003c/span\u003e)\n        \u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003ef\u0026quot;Max: \u003cspan class=\"hljs-subst\"\u003e{results[\u003cspan class=\"hljs-string\"\u003e\u0026#x27;total_nodes\u0026#x27;\u003c/span\u003e][\u003cspan class=\"hljs-string\"\u003e\u0026#x27;max\u0026#x27;\u003c/span\u003e]:\u003cspan class=\"hljs-number\"\u003e.2\u003c/span\u003ef}\u003c/span\u003e\u0026quot;\u003c/span\u003e)\n        \n        \u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003e\u0026quot;\\nPromising Nodes:\u0026quot;\u003c/span\u003e)\n        \u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003ef\u0026quot;Average: \u003cspan class=\"hljs-subst\"\u003e{results[\u003cspan class=\"hljs-string\"\u003e\u0026#x27;promising_nodes\u0026#x27;\u003c/span\u003e][\u003cspan class=\"hljs-string\"\u003e\u0026#x27;mean\u0026#x27;\u003c/span\u003e]:\u003cspan class=\"hljs-number\"\u003e.2\u003c/span\u003ef}\u003c/span\u003e\u0026quot;\u003c/span\u003e)\n        \u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003ef\u0026quot;Standard deviation: \u003cspan class=\"hljs-subst\"\u003e{results[\u003cspan class=\"hljs-string\"\u003e\u0026#x27;promising_nodes\u0026#x27;\u003c/span\u003e][\u003cspan class=\"hljs-string\"\u003e\u0026#x27;std_dev\u0026#x27;\u003c/span\u003e]:\u003cspan class=\"hljs-number\"\u003e.2\u003c/span\u003ef}\u003c/span\u003e\u0026quot;\u003c/span\u003e)\n        \u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003ef\u0026quot;Min: \u003cspan class=\"hljs-subst\"\u003e{results[\u003cspan class=\"hljs-string\"\u003e\u0026#x27;promising_nodes\u0026#x27;\u003c/span\u003e][\u003cspan class=\"hljs-string\"\u003e\u0026#x27;min\u0026#x27;\u003c/span\u003e]:\u003cspan class=\"hljs-number\"\u003e.2\u003c/span\u003ef}\u003c/span\u003e\u0026quot;\u003c/span\u003e)\n        \u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003ef\u0026quot;Max: \u003cspan class=\"hljs-subst\"\u003e{results[\u003cspan class=\"hljs-string\"\u003e\u0026#x27;promising_nodes\u0026#x27;\u003c/span\u003e][\u003cspan class=\"hljs-string\"\u003e\u0026#x27;max\u0026#x27;\u003c/span\u003e]:\u003cspan class=\"hljs-number\"\u003e.2\u003c/span\u003ef}\u003c/span\u003e\u0026quot;\u003c/span\u003e)\n        \n        all_promising_values.extend(results[\u003cspan class=\"hljs-string\"\u003e\u0026#x27;raw_promising\u0026#x27;\u003c/span\u003e])\n    \n    \u003cspan class=\"hljs-comment\"\u003e# Overall statistics\u003c/span\u003e\n    total_runs = \u003cspan class=\"hljs-built_in\"\u003esum\u003c/span\u003e(num_trials)\n    overall_mean = mean(all_promising_values)\n    overall_std = stdev(all_promising_values)\n    \n    \u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003e\u0026quot;\\nOverall Statistics:\u0026quot;\u003c/span\u003e)\n    \u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003ef\u0026quot;Total runs: \u003cspan class=\"hljs-subst\"\u003e{total_runs}\u003c/span\u003e\u0026quot;\u003c/span\u003e)\n    \u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003ef\u0026quot;Overall mean promising nodes: \u003cspan class=\"hljs-subst\"\u003e{overall_mean:\u003cspan class=\"hljs-number\"\u003e.2\u003c/span\u003ef}\u003c/span\u003e\u0026quot;\u003c/span\u003e)\n    \u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003ef\u0026quot;Overall standard deviation: \u003cspan class=\"hljs-subst\"\u003e{overall_std:\u003cspan class=\"hljs-number\"\u003e.2\u003c/span\u003ef}\u003c/span\u003e\u0026quot;\u003c/span\u003e)\n    \n    \u003cspan class=\"hljs-comment\"\u003e# Compare with professor\u0026#x27;s value\u003c/span\u003e\n    professors_value = \u003cspan class=\"hljs-number\"\u003e856000\u003c/span\u003e\n    percentage_diff = ((overall_mean - professors_value) / professors_value) * \u003cspan class=\"hljs-number\"\u003e100\u003c/span\u003e\n    \u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003ef\u0026quot;\\nPercentage difference from professor\u0026#x27;s value: \u003cspan class=\"hljs-subst\"\u003e{percentage_diff:\u003cspan class=\"hljs-number\"\u003e.2\u003c/span\u003ef}\u003c/span\u003e%\u0026quot;\u003c/span\u003e)\n\n\u003cspan class=\"hljs-keyword\"\u003eif\u003c/span\u003e __name__ == \u003cspan class=\"hljs-string\"\u003e\u0026quot;__main__\u0026quot;\u003c/span\u003e:\n    main()\n\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2 id=\"initial-simulation-results\"\u003eInitial Simulation Results \u003ca class=\"heading-anchor\" href=\"#initial-simulation-results\" aria-label=\"Link to this section\"\u003e#\u003c/a\u003e\u003c/h2\u003e\n\u003cfigure\u003e\u003ca class=\"image-link\" href=\"/Open-To-Interpretation/images/n-simulation-result.png\" target=\"_blank\" rel=\"noreferrer\"\u003e\u003cimg src=\"/Open-To-Interpretation/images/n-simulation-result.png\" alt=\"Simulation Results\" width=\"1189\" height=\"790\" /\u003e\u003c/a\u003e\u003c/figure\u003e\n\u003ch2 id=\"results-analysis\"\u003eResults Analysis \u003ca class=\"heading-anchor\" href=\"#results-analysis\" aria-label=\"Link to this section\"\u003e#\u003c/a\u003e\u003c/h2\u003e\n\u003cp\u003eWhen we run this simulation for n=12:\u003c/p\u003e\n\u003col\u003e\n\u003cli\u003eOur estimates are close to the professor’s values:\n\u003cul\u003e\n\u003cli\u003eProfessor’s value: 8.56 × 10^5\u003c/li\u003e\n\u003cli\u003eOur estimated value: ~8.70 × 10^5 (within 2% difference)\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eThe standard deviation shows the variability of the Monte Carlo method\u003c/li\u003e\n\u003cli\u003eLarger numbers of trials generally give more stable results\u003c/li\u003e\n\u003c/ol\u003e\n\u003ch2 id=\"conclusion\"\u003eConclusion \u003ca class=\"heading-anchor\" href=\"#conclusion\" aria-label=\"Link to this section\"\u003e#\u003c/a\u003e\u003c/h2\u003e\n\u003cp\u003eThe Monte Carlo simulation effectively estimates the complexity of the N-Queens problem:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003eProvides good approximations of node counts\u003c/li\u003e\n\u003cli\u003eMuch faster than exhaustive counting\u003c/li\u003e\n\u003cli\u003eHelps understand the scale of the problem\u003c/li\u003e\n\u003cli\u003eResults align well with theoretical expectations\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch2 id=\"plots-for-4-8-12-and-14-queens-problem-on-a-log-scale\"\u003ePlots for 4, 8, 12 and 14 Queens problem on a Log scale \u003ca class=\"heading-anchor\" href=\"#plots-for-4-8-12-and-14-queens-problem-on-a-log-scale\" aria-label=\"Link to this section\"\u003e#\u003c/a\u003e\u003c/h2\u003e\n\u003cp\u003eAnalysisng the data:\u003c/p\u003e\n\u003cpre class=\"hljs\"\u003e\u003ccode\u003e\n\t\u003cspan class=\"hljs-keyword\"\u003edef\u003c/span\u003e \u003cspan class=\"hljs-title function_\"\u003eanalyze_complexity\u003c/span\u003e(\u003cspan class=\"hljs-params\"\u003en_values, trials_per_n=\u003cspan class=\"hljs-number\"\u003e1000\u003c/span\u003e\u003c/span\u003e):\n\t\n\t\u003cspan class=\"hljs-string\"\u003e\u0026quot;\u0026quot;\u0026quot;Analyze time complexity for different values of n\u0026quot;\u0026quot;\u0026quot;\u003c/span\u003e\n\t\n\ttotal_nodes_avg = []\n\t\n\tpromising_nodes_avg = []\n\t\n\texecution_times = []\n\t\n\t\u003cspan class=\"hljs-keyword\"\u003efor\u003c/span\u003e n \u003cspan class=\"hljs-keyword\"\u003ein\u003c/span\u003e n_values:\n\t\n\tstart_time = time.time()\n\t\n\ttrial_totals = []\n\t\n\ttrial_promising = []\n\t\n\t\u003cspan class=\"hljs-keyword\"\u003efor\u003c/span\u003e _ \u003cspan class=\"hljs-keyword\"\u003ein\u003c/span\u003e \u003cspan class=\"hljs-built_in\"\u003erange\u003c/span\u003e(trials_per_n):\n\t\n\ttotal, promising = monte_carlo_estimate(n)\n\t\n\ttrial_totals.append(total)\n\t\n\ttrial_promising.append(promising)\n\t\n\texec_time = time.time() - start_time\n\t\n\ttotal_nodes_avg.append(mean(trial_totals))\n\t\n\tpromising_nodes_avg.append(mean(trial_promising))\n\t\n\texecution_times.append(exec_time)\n\t\n\t\u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003ef\u0026quot;\\nResults for n=\u003cspan class=\"hljs-subst\"\u003e{n}\u003c/span\u003e:\u0026quot;\u003c/span\u003e)\n\t\n\t\u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003ef\u0026quot;Average Total Nodes: \u003cspan class=\"hljs-subst\"\u003e{mean(trial_totals):,\u003cspan class=\"hljs-number\"\u003e.2\u003c/span\u003ef}\u003c/span\u003e\u0026quot;\u003c/span\u003e)\n\t\n\t\u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003ef\u0026quot;Average Promising Nodes: \u003cspan class=\"hljs-subst\"\u003e{mean(trial_promising):,\u003cspan class=\"hljs-number\"\u003e.2\u003c/span\u003ef}\u003c/span\u003e\u0026quot;\u003c/span\u003e)\n\t\n\t\u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003ef\u0026quot;Execution Time: \u003cspan class=\"hljs-subst\"\u003e{exec_time:\u003cspan class=\"hljs-number\"\u003e.4\u003c/span\u003ef}\u003c/span\u003e seconds\u0026quot;\u003c/span\u003e)\n\t\n\t\u003cspan class=\"hljs-keyword\"\u003ereturn\u003c/span\u003e total_nodes_avg, promising_nodes_avg, execution_times\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003ePlotting the graphs:\u003c/p\u003e\n\u003cpre class=\"hljs\"\u003e\u003ccode\u003e\t\u003cspan class=\"hljs-keyword\"\u003edef\u003c/span\u003e \u003cspan class=\"hljs-title function_\"\u003eplot_complexity_analysis\u003c/span\u003e(\u003cspan class=\"hljs-params\"\u003en_values, total_nodes, promising_nodes, times\u003c/span\u003e):\n\t\n\tfig, (ax1, ax2) = plt.subplots(\u003cspan class=\"hljs-number\"\u003e1\u003c/span\u003e, \u003cspan class=\"hljs-number\"\u003e2\u003c/span\u003e, figsize=(\u003cspan class=\"hljs-number\"\u003e15\u003c/span\u003e, \u003cspan class=\"hljs-number\"\u003e6\u003c/span\u003e))\n\t\n\t\u003cspan class=\"hljs-comment\"\u003e# Plot 1: Nodes vs N (log scale)\u003c/span\u003e\n\t\n\tax1.plot(n_values, total_nodes, \u003cspan class=\"hljs-string\"\u003e\u0026#x27;b-o\u0026#x27;\u003c/span\u003e, label=\u003cspan class=\"hljs-string\"\u003e\u0026#x27;Total Nodes\u0026#x27;\u003c/span\u003e)\n\t\n\tax1.plot(n_values, promising_nodes, \u003cspan class=\"hljs-string\"\u003e\u0026#x27;g-o\u0026#x27;\u003c/span\u003e, label=\u003cspan class=\"hljs-string\"\u003e\u0026#x27;Promising Nodes\u0026#x27;\u003c/span\u003e)\n\t\n\tax1.set_yscale(\u003cspan class=\"hljs-string\"\u003e\u0026#x27;log\u0026#x27;\u003c/span\u003e)\n\t\n\tax1.set_title(\u003cspan class=\"hljs-string\"\u003e\u0026#x27;Growth of Nodes with N\\n(Log Scale)\u0026#x27;\u003c/span\u003e, fontsize=\u003cspan class=\"hljs-number\"\u003e12\u003c/span\u003e)\n\t\n\tax1.set_xlabel(\u003cspan class=\"hljs-string\"\u003e\u0026#x27;N (Board Size)\u0026#x27;\u003c/span\u003e, fontsize=\u003cspan class=\"hljs-number\"\u003e10\u003c/span\u003e)\n\t\n\tax1.set_ylabel(\u003cspan class=\"hljs-string\"\u003e\u0026#x27;Number of Nodes (log scale)\u0026#x27;\u003c/span\u003e, fontsize=\u003cspan class=\"hljs-number\"\u003e10\u003c/span\u003e)\n\t\n\tax1.grid(\u003cspan class=\"hljs-literal\"\u003eTrue\u003c/span\u003e, alpha=\u003cspan class=\"hljs-number\"\u003e0.3\u003c/span\u003e)\n\t\n\tax1.legend()\n\t\n\t\u003cspan class=\"hljs-comment\"\u003e# Plot 2: Execution Time vs N\u003c/span\u003e\n\t\n\tax2.plot(n_values, times, \u003cspan class=\"hljs-string\"\u003e\u0026#x27;r-o\u0026#x27;\u003c/span\u003e, label=\u003cspan class=\"hljs-string\"\u003e\u0026#x27;Execution Time\u0026#x27;\u003c/span\u003e)\n\t\n\tax2.set_title(\u003cspan class=\"hljs-string\"\u003e\u0026#x27;Execution Time vs N\u0026#x27;\u003c/span\u003e, fontsize=\u003cspan class=\"hljs-number\"\u003e12\u003c/span\u003e)\n\t\n\tax2.set_xlabel(\u003cspan class=\"hljs-string\"\u003e\u0026#x27;N (Board Size)\u0026#x27;\u003c/span\u003e, fontsize=\u003cspan class=\"hljs-number\"\u003e10\u003c/span\u003e)\n\t\n\tax2.set_ylabel(\u003cspan class=\"hljs-string\"\u003e\u0026#x27;Time (seconds)\u0026#x27;\u003c/span\u003e, fontsize=\u003cspan class=\"hljs-number\"\u003e10\u003c/span\u003e)\n\t\n\tax2.grid(\u003cspan class=\"hljs-literal\"\u003eTrue\u003c/span\u003e, alpha=\u003cspan class=\"hljs-number\"\u003e0.3\u003c/span\u003e)\n\t\n\tplt.tight_layout()\n\t\n\tplt.show()\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eMain Function:\u003c/p\u003e\n\u003cpre class=\"hljs\"\u003e\u003ccode\u003e\t\u003cspan class=\"hljs-keyword\"\u003edef\u003c/span\u003e \u003cspan class=\"hljs-title function_\"\u003emain\u003c/span\u003e():\n\t\n\trandom.seed(\u003cspan class=\"hljs-number\"\u003e123\u003c/span\u003e)\n\t\n\tn_values = [\u003cspan class=\"hljs-number\"\u003e4\u003c/span\u003e, \u003cspan class=\"hljs-number\"\u003e8\u003c/span\u003e, \u003cspan class=\"hljs-number\"\u003e12\u003c/span\u003e, \u003cspan class=\"hljs-number\"\u003e14\u003c/span\u003e] \u003cspan class=\"hljs-comment\"\u003e# Different board sizes\u003c/span\u003e\n\t\n\t\u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003e\u0026quot;Analyzing time complexity for N-Queens problem\u0026quot;\u003c/span\u003e)\n\t\n\t\u003cspan class=\"hljs-built_in\"\u003eprint\u003c/span\u003e(\u003cspan class=\"hljs-string\"\u003e\u0026quot;=\u0026quot;\u003c/span\u003e * \u003cspan class=\"hljs-number\"\u003e60\u003c/span\u003e)\n\t\n\ttotal_nodes, promising_nodes, exec_times = analyze_complexity(n_values)\n\t\n\tplot_complexity_analysis(n_values, total_nodes, promising_nodes, exec_times)\n\t\n\t  \n\t\n\t\u003cspan class=\"hljs-keyword\"\u003eif\u003c/span\u003e __name__ == \u003cspan class=\"hljs-string\"\u003e\u0026quot;__main__\u0026quot;\u003c/span\u003e:\n\t\n\tmain()\n\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2 id=\"complexity-analysis-results\"\u003eComplexity Analysis Results \u003ca class=\"heading-anchor\" href=\"#complexity-analysis-results\" aria-label=\"Link to this section\"\u003e#\u003c/a\u003e\u003c/h2\u003e\n\u003cfigure\u003e\u003ca class=\"image-link\" href=\"/Open-To-Interpretation/images/n-queen-plot.png\" target=\"_blank\" rel=\"noreferrer\"\u003e\u003cimg src=\"/Open-To-Interpretation/images/n-queen-plot.png\" alt=\"Complexity Analysis\" width=\"1489\" height=\"590\" loading=\"lazy\" /\u003e\u003c/a\u003e\u003c/figure\u003e\n\u003chr\u003e\n\u003cp\u003eGitHub: \u003ca href=\"https://github.com/Atharva2099\"\u003e@FullMLAlchemist\u003c/a\u003e\nTwitter: \u003ca href=\"https://x.com/attharave\"\u003e@Attharave\u003c/a\u003e\u003c/p\u003e\n","toc":[{"id":"introduction","text":"Introduction"},{"id":"concept-monte-carlo-method","text":"Concept: Monte Carlo Method"},{"id":"setup-and-dependencies","text":"Setup and Dependencies"},{"id":"core-function-checking-promising-positions","text":"Core Function: Checking Promising Positions"},{"id":"monte-carlo-estimation","text":"Monte Carlo Estimation"},{"id":"running-multiple-trials","text":"Running Multiple Trials"},{"id":"main-execution-and-analysis","text":"Main Execution and Analysis"},{"id":"initial-simulation-results","text":"Initial Simulation Results"},{"id":"results-analysis","text":"Results Analysis"},{"id":"conclusion","text":"Conclusion"},{"id":"plots-for-4-8-12-and-14-queens-problem-on-a-log-scale","text":"Plots for 4, 8, 12 and 14 Queens problem on a Log scale"},{"id":"complexity-analysis-results","text":"Complexity Analysis Results"}]},"newer":{"slug":"trip-ai","title":"Getting Started with Trip AI Your LLM Powered Travel Companion"},"older":{"slug":"easyquizzes","title":"EasyQuizzes AI Powered Flashcard Generator"}},"__N_SSG":true},"page":"/posts/[slug]","query":{"slug":"n-queens-monte-carlo"},"buildId":"v6_x2Yg2ibFQFhxdgPGeS","assetPrefix":"/Open-To-Interpretation","isFallback":false,"gsp":true,"scriptLoader":[]}</script></body></html>

@@ -9,6 +9,10 @@ import Layout from '../components/Layout';
 
 const BUCKETS = [
   {
+    name: 'Interpretability',
+    members: ['interpretability', 'mechanistic interpretability', 'mech interp']
+  },
+  {
     name: 'Research',
     members: ['research', 'rl', 'llm', 'distillation', 'rppg', 'rag', 'machine learning', 'ai']
   },

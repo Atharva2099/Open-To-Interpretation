@@ -1,11 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import fs from 'fs';
-import path from 'path';
-import matter from 'gray-matter';
 import { useRouter } from 'next/router';
 import SearchBar from '../components/SearchBar';
 import PostGrid from '../components/Timeline';
 import Layout from '../components/Layout';
+import { getPublishedPosts } from '../lib/posts';
 
 const BUCKETS = [
   {
@@ -56,38 +54,12 @@ function postMatchesCategory(post, selectedCategory) {
 }
 
 export async function getStaticProps() {
-  const postsDirectory = path.join(process.cwd(), 'posts');
-  const filenames = fs.readdirSync(postsDirectory);
-
-  const posts = filenames.map(filename => {
-    const slug = filename.replace(/\.md$/, '');
-    const filePath = path.join(postsDirectory, filename);
-    const fileContents = fs.readFileSync(filePath, 'utf8');
-    const { data } = matter(fileContents);
-
-    return {
-      slug,
-      title: data.title || filename.replace('.md', ''),
-      date: data.date
-        ? new Date(data.date).toISOString().split('T')[0]
-        : new Date().toISOString().split('T')[0],
-      categories: Array.isArray(data.categories) ? data.categories.map(category => String(category).trim()) : [],
-      summary: data.summary || 'Read this post to learn more...',
-      type: data.type || 'post',
-      external_url: data.external_url || null
-    };
-  });
-
-  const sortedPosts = posts.sort((a, b) => {
-    if (a.date < b.date) return 1;
-    if (a.date > b.date) return -1;
-    return 0;
-  });
+  const posts = getPublishedPosts().map(({ content, ...post }) => ({ ...post, text: post.text.toLowerCase() }));
 
   return {
     props: {
-      posts: sortedPosts,
-      buckets: BUCKETS.map(bucket => bucket.name)
+      posts,
+      buckets: BUCKETS.map(bucket => bucket.name).filter(name => posts.some(post => postMatchesBucket(post, name)))
     }
   };
 }
@@ -108,14 +80,11 @@ export default function Home({ posts, buckets }) {
   }, [router.isReady, router.query.category]);
 
   const filteredPosts = useMemo(() => {
-    const q = searchQuery.toLowerCase().trim();
+    const terms = searchQuery.toLowerCase().split(/\s+/).filter(Boolean);
 
     return posts.filter(post => {
-      const matchesSearch =
-        !q ||
-        post.title.toLowerCase().includes(q) ||
-        post.summary.toLowerCase().includes(q) ||
-        post.categories.some(category => category.toLowerCase().includes(q));
+      const haystack = `${post.title} ${post.summary} ${post.categories.join(' ')}`.toLowerCase() + ` ${post.text}`;
+      const matchesSearch = terms.every(term => haystack.includes(term));
 
       const matchesCategory = postMatchesCategory(post, selectedCategory);
       return matchesSearch && matchesCategory;
@@ -163,6 +132,17 @@ export default function Home({ posts, buckets }) {
               {bucket}
             </button>
           ))}
+          {selectedCategory && !buckets.includes(selectedCategory) && (
+            <button
+              type="button"
+              className="filter-pill"
+              aria-pressed="true"
+              aria-label={`Remove filter: ${selectedCategory}`}
+              onClick={() => handleCategoryChange('')}
+            >
+              {selectedCategory} ×
+            </button>
+          )}
         </nav>
       </section>
 

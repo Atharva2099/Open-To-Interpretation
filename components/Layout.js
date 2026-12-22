@@ -1,10 +1,12 @@
 import Head from 'next/head';
 import Link from 'next/link';
 import { useEffect } from 'react';
+import { AUTHOR, BASE_PATH, SITE_NAME, SITE_URL } from '../utils/constants';
 
-export default function Layout({ children, title, description }) {
-  const pageTitle = title ? `${title} · Open to Interpretation` : 'Open to Interpretation';
-  const pageDescription = description || 'Open to Interpretation: notes on mechanistic interpretability';
+export default function Layout({ children, title, description, image, path = '/' }) {
+  const pageTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
+  const pageDescription = description || `${SITE_NAME}: notes on mechanistic interpretability`;
+  const shareImage = `${SITE_URL}${image || '/images/share.jpg'}`;
 
   useEffect(() => {
     function addCopyButtons() {
@@ -46,27 +48,10 @@ export default function Layout({ children, title, description }) {
 
     addCopyButtons();
 
-    function wrapTables() {
-      document.querySelectorAll('.blog-post-content table').forEach(table => {
-        if (table.parentElement?.classList.contains('table-scroll')) return;
-        const wrapper = document.createElement('div');
-        wrapper.className = 'table-scroll';
-        wrapper.setAttribute('tabindex', '0');
-        table.parentNode.insertBefore(wrapper, table);
-        wrapper.appendChild(table);
-      });
-    }
-
-    wrapTables();
-
     return () => {
       document.querySelectorAll('.code-copy-btn').forEach(button => button.remove());
-      document.querySelectorAll('.table-scroll').forEach(wrapper => {
-        const table = wrapper.querySelector('table');
-        if (table) wrapper.replaceWith(table);
-      });
     };
-  }, []);
+  }, [title]);
 
   return (
     <>
@@ -77,11 +62,20 @@ export default function Layout({ children, title, description }) {
         <meta name="description" content={pageDescription} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
-        <meta property="og:type" content={title ? 'article' : 'website'} />
+        <meta property="og:type" content={path.startsWith('/posts/') ? 'article' : 'website'} />
+        <meta property="og:site_name" content={SITE_NAME} />
+        <meta property="og:url" content={`${SITE_URL}${path}`} />
+        <meta property="og:image" content={shareImage} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="theme-color" content="#14100e" />
+        <meta name="author" content={AUTHOR} />
+        <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href={`${BASE_PATH}/feed.xml`} />
       </Head>
 
       <div className="site-shell">
-        <header className="site-header">
+        <div className="margin-texture" aria-hidden="true" />
+        <header className={`site-header${title ? ' site-header-compact' : ''}`}>
+          <img className="masthead-art" src={`${BASE_PATH}/images/masthead.webp`} alt="" />
           <div className="container site-header-inner">
             <Link href="/" className="brand-link">
               <span className="brand-name">Open to Interpretation</span>
@@ -94,8 +88,10 @@ export default function Layout({ children, title, description }) {
 
         <footer className="site-footer">
           <div className="container site-footer-inner">
-            <p className="footer-copy">© {new Date().getFullYear()} Open to Interpretation</p>
+            <p className="footer-copy">© {new Date().getFullYear()} {AUTHOR}</p>
             <nav className="footer-links" aria-label="External links">
+              <Link href="/about">About</Link>
+              <a href={`${BASE_PATH}/feed.xml`}>RSS</a>
               <a href="https://github.com/Atharva2099" target="_blank" rel="noreferrer">GitHub</a>
               <a href="https://huggingface.co/Atharva2099" target="_blank" rel="noreferrer">HuggingFace</a>
               <a href="https://atharva2099.github.io" target="_blank" rel="noreferrer">Portfolio</a>

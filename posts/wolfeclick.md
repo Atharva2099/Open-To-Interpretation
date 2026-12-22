@@ -4,7 +4,8 @@ date: 2026-04-09
 categories: [Research, RL, LLM]
 type: research
 summary: "WolfeClick wraps Pokemon Showdown as an OpenEnv-compatible environment so LLMs can learn legal action selection and long-horizon strategy from live battles."
-image: "/images/default.jpg"
+image: "/images/covers/wolfeclick.jpg"
+cover: "/images/covers/wolfeclick-thumb.webp"
 external_url:
 ---
 

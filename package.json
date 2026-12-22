@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev -H 127.0.0.1",
     "build": "next build",
+    "postbuild": "node scripts/postbuild.js",
     "start": "next start",
     "export": "next build",
     "deploy": "next build && touch out/.nojekyll"

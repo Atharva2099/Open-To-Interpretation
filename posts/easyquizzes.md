@@ -4,7 +4,8 @@ date: 2024-11-07
 categories: [Projects, RAG, LLM, Hackathon]
 type: post
 summary: "How EasyQuizzes combines retrieval-augmented generation and vector search to generate study flashcards from notes and PDFs."
-image: "/images/easy-quizzes.png"
+image: "/images/covers/easyquizzes.jpg"
+cover: "/images/covers/easyquizzes-thumb.webp"
 external_url:
 ---
 

@@ -4,7 +4,8 @@ date: 2024-11-28
 categories: [Algorithms, Monte Carlo, Backtracking]
 type: post
 summary: "An experiment-driven explanation of estimating N-Queens search complexity with Monte Carlo sampling and backtracking."
-image: "/images/monte-carlo-simulation-for-n-queens-problem.png"
+image: "/images/covers/n-queens-monte-carlo.jpg"
+cover: "/images/covers/n-queens-monte-carlo-thumb.webp"
 external_url:
 ---
 
@@ -327,9 +328,6 @@ Main Function:
 ## Complexity Analysis Results
 
 ![Complexity Analysis](/images/n-queen-plot.png)
-
-## Code
-Find the complete implementation on [GitHub](https://github.com/Atharva2099/AssignmentsButFun/blob/main/CSC510/Monte%20Carlo%20Simulation%20for%20N-Queens%20Using%20Backtracking%20and%20pruning.ipynb).
 
 ---
 GitHub: [@FullMLAlchemist](https://github.com/Atharva2099)

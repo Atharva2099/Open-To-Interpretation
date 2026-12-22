@@ -18,7 +18,7 @@ The blog covers a diverse range of topics, including:
 
 ### Technology Stack
 - **Framework**: Next.js
-- **Styling**: CSS with dark/light mode support
+- **Styling**: CSS, one dark theme
 - **Markdown Processing**: Markdown-it with syntax highlighting
 - **Deployment**: GitHub Pages
 

@@ -1,9 +1,8 @@
 import Link from 'next/link';
 import Layout from '../../components/Layout';
-import fs from 'fs';
-import path from 'path';
-import matter from 'gray-matter';
-import { renderMarkdown } from '../../lib/posts';
+import SectionRail from '../../components/SectionRail';
+import { BASE_PATH } from '../../utils/constants';
+import { getPost, getPostSlugs, getPublishedPosts, renderMarkdown } from '../../lib/posts';
 import { createYouTubeEmbed } from '../../utils/youtube';
 
 function stripLeadingH1(markdown) {
@@ -21,7 +20,7 @@ function stripLeadingH1(markdown) {
   return lines.join('\n');
 }
 
-export default function Post({ postData }) {
+export default function Post({ postData, newer, older }) {
   // Format the date
   const formattedDate = new Date(postData.date).toLocaleDateString('en-US', {
     year: 'numeric',
@@ -31,11 +30,11 @@ export default function Post({ postData }) {
   });
 
   return (
-    <Layout title={postData.title} description={postData.summary || undefined}>
+    <Layout title={postData.title} description={postData.summary || undefined} image={postData.image} path={`/posts/${postData.slug}/`}>
       <article className="blog-post">
         <header className="blog-post-header">
           <h1>{postData.title}</h1>
-          <div className="text-muted">{formattedDate}</div>
+          <div className="text-muted">{formattedDate} · {postData.minutes} min read</div>
 
           {postData.categories && postData.categories.length > 0 && (
             <div className="timeline-categories">
@@ -56,11 +55,46 @@ export default function Post({ postData }) {
           {postData.summary ? <p className="blog-summary">{postData.summary}</p> : null}
         </header>
 
+        {postData.image && (
+          <img className="post-hero" src={`${BASE_PATH}${postData.image}`} alt="" width="1200" height="630" />
+        )}
+
+        {postData.toc.length >= 3 && <SectionRail sections={postData.toc} />}
+
+        {postData.toc.length >= 5 && (
+          <details className="toc">
+            <summary>Contents</summary>
+            <ol>
+              {postData.toc.map(item => (
+                <li key={item.id}>
+                  <a href={`#${item.id}`}>{item.text}</a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
+
         <div className="blog-post-content" dangerouslySetInnerHTML={{ __html: postData.htmlContent }} />
 
         <footer className="blog-post-footer">
+          {(newer || older) && (
+            <nav className="post-nav" aria-label="More posts">
+              {older && (
+                <Link href={`/posts/${older.slug}`}>
+                  <span>Older</span>
+                  {older.title}
+                </Link>
+              )}
+              {newer && (
+                <Link href={`/posts/${newer.slug}`} className="post-nav-newer">
+                  <span>Newer</span>
+                  {newer.title}
+                </Link>
+              )}
+            </nav>
+          )}
           <Link href="/" className="back-link">
-            Back to home
+            All posts
           </Link>
         </footer>
       </article>
@@ -69,71 +103,31 @@ export default function Post({ postData }) {
 }
 
 export async function getStaticPaths() {
-  const postsDirectory = path.join(process.cwd(), 'posts');
-  const fileNames = fs.readdirSync(postsDirectory);
-  
-  const paths = fileNames.map(fileName => {
-    return {
-      params: {
-        slug: fileName.replace(/\.md$/, '')
-      }
-    };
-  });
-  
   return {
-    paths,
+    paths: getPostSlugs().map(slug => ({ params: { slug } })),
     fallback: false
   };
 }
 
 export async function getStaticProps({ params }) {
-  const fullPath = path.join(process.cwd(), 'posts', `${params.slug}.md`);
-  const fileContents = fs.readFileSync(fullPath, 'utf8');
-  const { data, content } = matter(fileContents);
+  const { content, text, ...post } = getPost(params.slug);
 
-  let htmlContent = stripLeadingH1(content);
-  
-  // Replace YouTube links with embeds
-  htmlContent = htmlContent.replace(
-    /https:\/\/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([a-zA-Z0-9_-]+)(?:\?[^&\n]*)?/g,
+  // Replace YouTube links with embeds, leaving existing iframes alone
+  const markdown = stripLeadingH1(content).replace(
+    /(?<!["'])https:\/\/(?:youtu\.be\/|(?:www\.)?youtube\.com\/watch\?v=)([a-zA-Z0-9_-]+)(?:\?[^&\s]*)?/g,
     (match, videoId) => createYouTubeEmbed(`https://youtube.com/watch?v=${videoId}`)
   );
+  const { html, toc } = renderMarkdown(markdown);
 
-  // Add basePath to images in production
-  if (process.env.NODE_ENV === 'production') {
-    // Handle markdown image syntax
-    htmlContent = htmlContent.replace(
-      /!\[([^\]]*)\]\(([^)]+)\)/g,
-      (match, alt, src) => {
-        if (src.startsWith('http')) return match;
-        return `![${alt}](/Open-To-Interpretation${src.startsWith('/') ? src : `/images/${src}`})`;
-      }
-    );
-
-    // Handle HTML img tags
-    htmlContent = htmlContent.replace(
-      /<img[^>]+src="([^"]+)"[^>]*>/g,
-      (match, src) => {
-        if (src.startsWith('http')) return match;
-        return match.replace(src, `/Open-To-Interpretation${src.startsWith('/') ? src : `/images/${src}`}`);
-      }
-    );
-  }
-  
-  // Extract summary from content if not provided in frontmatter
-  const summary = data.summary || "";
+  const posts = getPublishedPosts();
+  const index = posts.findIndex(item => item.slug === params.slug);
+  const link = item => (item ? { slug: item.slug, title: item.title } : null);
 
   return {
     props: {
-      postData: {
-        slug: params.slug,
-        htmlContent: renderMarkdown(htmlContent),
-        title: data.title || params.slug,
-        date: data.date ? new Date(data.date).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
-        categories: data.categories || [],
-        image: data.image || null,
-        summary: summary
-      }
+      postData: { ...post, htmlContent: html, toc },
+      newer: index > 0 ? link(posts[index - 1]) : null,
+      older: index >= 0 ? link(posts[index + 1]) : null
     }
   };
 }

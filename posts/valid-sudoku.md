@@ -4,7 +4,8 @@ date: 2024-11-07
 categories: [Algorithms, Leetcode, DSA]
 type: post
 summary: "A clean single-pass Sudoku validator using hash sets to track rows, columns, and 3x3 boxes efficiently."
-image: "/images/leetcode-36-valid-sudoku.png"
+image: "/images/covers/valid-sudoku.jpg"
+cover: "/images/covers/valid-sudoku-thumb.webp"
 external_url:
 ---
 

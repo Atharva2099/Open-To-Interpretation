@@ -4,11 +4,10 @@ date: 2026-09-03
 categories: [Research, Interpretability, LLM]
 type: research
 summary: "Testing cross-language transfer across six languages, four models, and eight activation-extraction methods."
-image: "/images/default.jpg"
+image: "/images/covers/political-probes.jpg"
+cover: "/images/covers/political-probes-thumb.webp"
 external_url:
 ---
-
-*Testing cross-language transfer across six languages, four models, and eight activation-extraction methods*
 
 I set out to study how different model families represent political positions across languages, and whether a classifier trained on one language would continue to work in another.
 
@@ -93,7 +92,7 @@ Rather than using the preferred English layer for every source language, I train
 
 The heatmap below shows the resulting accuracies. The y-axes show the language and layer used to train each probe, while the x-axes show the languages on which the probes were evaluated.
 
-![rq2_source_optimal_4panel_heatmaps.png](https://res.cloudinary.com/lesswrong-2-0/image/upload/v1787972073/lexical_client_uploads/nn6mzyfccexscsf1ms0v.png)
+![Four heatmaps, one per model, showing probe accuracy for every pair of training and test languages](https://res.cloudinary.com/lesswrong-2-0/image/upload/v1787972073/lexical_client_uploads/nn6mzyfccexscsf1ms0v.png "4234x3634")
 
 ## What the Transfer Heatmap Actually Shows
 

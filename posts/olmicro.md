@@ -4,11 +4,10 @@ date: 2026-12-21
 categories: [Research, Interpretability, LLM]
 type: research
 summary: "Restoring mathematical performance in Olmicro by transplanting neurons from an earlier checkpoint."
-image: "/images/olmicro/cover.jpg"
+image: "/images/olmicro/cover-rust.jpg"
+cover: "/images/olmicro/cover-rust-thumb.webp"
 external_url:
 ---
-
-![Cover: loose watercolor of a teal brain with an orange piece being lifted out or put back](/images/olmicro/cover.jpg)
 
 At some point during training, Olmicro got considerably better at reading longer documents and considerably worse at solving grade-school math problems.
 
@@ -30,7 +29,7 @@ Figure 1 shows the drop. On the first 200 GSM8K questions, accuracy fell from 56
 
 **Figure 1 — Math accuracy fell when long-context training began**
 
-![Figure 1: Math accuracy fell when long-context training began](/images/olmicro/figure-1.png)
+![Figure 1: Math accuracy fell when long-context training began](/images/olmicro/figure-1.webp "invert")
 
 *Olmicro-1.4B GSM8K greedy accuracy on the first 200 questions. Checkpoints are equally spaced, not proportional to training time. No checkpoints between Stage 2's end and Stage 3 step 5,000 were measured.*
 
@@ -78,26 +77,21 @@ I expected restoring attention to help the most. It didn't.
 
 **GSM8K accuracy after component transplantation:**
 
-- Final checkpoint: 50.04%
-- Restore linear attention: 52.08%
-- Restore MLPs and their normalization weights: 54.21%
-- Stage 2 checkpoint: 58.98%
+| Model | Accuracy |
+|---|---|
+| Final checkpoint | 50.04% |
+| Restore linear attention | 52.08% |
+| Restore MLPs and their normalization weights | 54.21% |
+| Stage 2 checkpoint | 58.98% |
 
 Restoring the early feed-forward networks, or MLPs, helped more than restoring attention. It still recovered only about half the lost score.
 
 An interesting finding from the component swaps was how much the overall share of corrected answers swayed with each swap.
 
-**Restoring linear attention:**
-
-- 149 previously incorrect answers became correct.
-- 122 previously correct answers became incorrect.
-- Net gain: 27 answers.
-
-**Restoring MLPs:**
-
-- 169 previously incorrect answers became correct.
-- 114 previously correct answers became incorrect.
-- Net gain: 55 answers.
+| Restored | Incorrect to correct | Correct to incorrect | Net gain |
+|---|---|---|---|
+| Linear attention | 149 | 122 | 27 |
+| MLPs | 169 | 114 | 55 |
 
 ## Whack-a-mole with neurons
 
@@ -154,7 +148,7 @@ Figure 2 compares the learned ranking with random selection as the share of neur
 
 **Figure 2 — Selection beat random at every partial restoration budget**
 
-![Figure 2: Selection beat random at every partial restoration budget](/images/olmicro/figure-2.png)
+![Figure 2: Selection beat random at every partial restoration budget](/images/olmicro/figure-2.webp "invert")
 
 *Olmicro-1.4B, 1,319 GSM8K questions. The difference between restoring 50% and 20% was inconclusive.*
 
@@ -178,7 +172,7 @@ Figure 3 shows how much of the score lost between Stage 2 and the final checkpoi
 
 **Figure 3 — How much of the lost score each edit recovered**
 
-![Figure 3: How much of the lost score each edit recovered](/images/olmicro/figure-3-mobile.png)
+![Figure 3: How much of the lost score each edit recovered](/images/olmicro/figure-3.webp "invert")
 
 *0% represents the final checkpoint and 100% represents Stage 2. Values above 100% indicate performance exceeding Stage 2. The blue interval shows the range across two KL selections. Component swaps used an earlier evaluation setup (final 50.04%, Stage 2 58.98%); all other edits used matched runs (final 49.66%, Stage 2 59.36%).*
 
@@ -194,19 +188,12 @@ There was a simpler alternative that came fairly close on math.
 
 That got 57.24% on GSM8K without any neuron search. It also did well on SVAMP, another set of mathematical word problems.
 
-**GSM8K accuracy:**
-
-- Stage 2 checkpoint: 59.36%
-- Final checkpoint: 49.66%
-- Mean of the KL edits: 59.74%
-- 50:50 checkpoint average: 57.24%
-
-**SVAMP accuracy:**
-
-- Stage 2 checkpoint: 72.1%
-- Final checkpoint: 65.6%
-- Mean of the KL edits: 70.6%
-- 50:50 checkpoint average: 69.5%
+| Model | GSM8K | SVAMP |
+|---|---|---|
+| Stage 2 checkpoint | 59.36% | 72.1% |
+| Final checkpoint | 49.66% | 65.6% |
+| Mean of the KL edits | 59.74% | 70.6% |
+| 50:50 checkpoint average | 57.24% | 69.5% |
 
 On SVAMP, the KL edits beat averaging by just 1.1 points. The 95% confidence interval ranged from −0.85 to +3.00 points.
 
@@ -222,15 +209,12 @@ I set up a control that I call the gold objective. Instead of the math KL term, 
 
 I compared gold and KL for both model sizes using the same seed and 30 math examples. I kept the passkey objective, learning rate, number of optimisation steps and restoration budget unchanged. Both searches ran on a single NVIDIA L4 GPU.
 
-**Olmicro-1.4B**
-
-- Gold: 49.66% accuracy, 131.3 seconds.
-- KL: 58.45% accuracy, 139.2 seconds.
-
-**Olmicro-2.7B**
-
-- Gold: 66.34% accuracy, 265.0 seconds.
-- KL: 73.24% accuracy, 273.7 seconds.
+| Model | Objective | Accuracy | Search time |
+|---|---|---|---|
+| Olmicro-1.4B | Gold | 49.66% | 131.3 s |
+| Olmicro-1.4B | KL | 58.45% | 139.2 s |
+| Olmicro-2.7B | Gold | 66.34% | 265.0 s |
+| Olmicro-2.7B | KL | 73.24% | 273.7 s |
 
 KL did better on both models with a similar compute budget.
 
@@ -271,29 +255,20 @@ Figure 4 plots GSM8K accuracy against the mean score across the four 62k evaluat
 
 **Figure 4 — Recovering math and preserving long-context performance**
 
-![Figure 4: Recovering math and preserving long-context performance](/images/olmicro/figure-4.png)
+![Figure 4: Recovering math and preserving long-context performance](/images/olmicro/figure-4.webp "invert")
 
 *Olmicro-1.4B, 100 prompts per task and filler. The long-context random selection differs from the GSM8K random selections, so it is omitted here.*
 
 Here's how the individual evaluations broke down at 62k tokens.
 
-**Passkey retrieval — math / WikiText filler**
-
-- Final checkpoint: 69% / 98%
-- KL edit 1: 68% / 95%
-- KL edit 2: 60% / 90%
-- Random 20%: 61% / 90%
-- All early MLP neurons: 51% / 30%
-- 50:50 average: 0% / 0%
-
-**Variable tracking — math / WikiText filler**
-
-- Final checkpoint: 48.2% / 75.2%
-- KL edit 1: 50.4% / 73.8%
-- KL edit 2: 39.0% / 72.0%
-- Random 20%: 40.8% / 74.2%
-- All early MLP neurons: 19.0% / 0%
-- 50:50 average: 0% / 0%
+| Model | Passkey, math filler | Passkey, WikiText | Variables, math filler | Variables, WikiText |
+|---|---|---|---|---|
+| Final checkpoint | 69% | 98% | 48.2% | 75.2% |
+| KL edit 1 | 68% | 95% | 50.4% | 73.8% |
+| KL edit 2 | 60% | 90% | 39.0% | 72.0% |
+| Random 20% | 61% | 90% | 40.8% | 74.2% |
+| All early MLP neurons | 51% | 30% | 19.0% | 0% |
+| 50:50 average | 0% | 0% | 0% | 0% |
 
 Unlike the GSM8K comparison, I only tested one random selection on the long-context tasks.
 
@@ -325,7 +300,7 @@ Figure 5 shows which questions they got right.
 
 **Figure 5 — Same score, different answers**
 
-![Figure 5: Same score, different answers](/images/olmicro/figure-5.png)
+![Figure 5: Same score, different answers](/images/olmicro/figure-5.webp)
 
 *Blue marks the 871 questions both models answered correctly, orange the 95 questions only that model answered correctly, and pearl the questions that model got wrong.*
 

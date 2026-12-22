@@ -3,17 +3,21 @@ import { Spectral } from 'next/font/google';
 
 const spectral = Spectral({
   subsets: ['latin'],
-  weight: ['200', '300', '400'],
+  weight: ['400', '600', '700'],
   style: ['normal', 'italic'],
-  variable: '--font-spectral',
   display: 'swap'
 });
 
 function MyApp({ Component, pageProps }) {
   return (
-    <div className={`${spectral.variable}`}>
+    <>
+      <style jsx global>{`
+        :root {
+          --font-spectral: ${spectral.style.fontFamily};
+        }
+      `}</style>
       <Component {...pageProps} />
-    </div>
+    </>
   );
 }
 

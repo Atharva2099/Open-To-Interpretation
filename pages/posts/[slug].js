@@ -26,7 +26,8 @@ export default function Post({ postData }) {
   const formattedDate = new Date(postData.date).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
-    day: 'numeric'
+    day: 'numeric',
+    timeZone: 'UTC'
   });
 
   return (
@@ -105,7 +106,7 @@ export async function getStaticProps({ params }) {
       /!\[([^\]]*)\]\(([^)]+)\)/g,
       (match, alt, src) => {
         if (src.startsWith('http')) return match;
-        return `![${alt}](/280CharsArentEnough${src.startsWith('/') ? src : `/images/${src}`})`;
+        return `![${alt}](/Open-To-Interpretation${src.startsWith('/') ? src : `/images/${src}`})`;
       }
     );
 
@@ -114,7 +115,7 @@ export async function getStaticProps({ params }) {
       /<img[^>]+src="([^"]+)"[^>]*>/g,
       (match, src) => {
         if (src.startsWith('http')) return match;
-        return match.replace(src, `/280CharsArentEnough${src.startsWith('/') ? src : `/images/${src}`}`);
+        return match.replace(src, `/Open-To-Interpretation${src.startsWith('/') ? src : `/images/${src}`}`);
       }
     );
   }

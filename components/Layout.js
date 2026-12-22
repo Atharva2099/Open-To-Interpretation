@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { useEffect } from 'react';
 
 export default function Layout({ children, title, description }) {
-  const pageTitle = title ? `${title} · 280CharsArentEnough` : '280CharsArentEnough';
-  const pageDescription = description || '280CharsArentEnough - A blog about tech, coding, and research';
+  const pageTitle = title ? `${title} · Open to Interpretation` : 'Open to Interpretation';
+  const pageDescription = description || 'Open to Interpretation: notes on mechanistic interpretability';
 
   useEffect(() => {
     function addCopyButtons() {
@@ -84,9 +84,9 @@ export default function Layout({ children, title, description }) {
         <header className="site-header">
           <div className="container site-header-inner">
             <Link href="/" className="brand-link">
-              <span className="brand-name">280CharsArentEnough</span>
+              <span className="brand-name">Open to Interpretation</span>
             </Link>
-            <p className="brand-tagline">thoughts too long for a tweet</p>
+            <p className="brand-tagline">notes on mechanistic interpretability</p>
           </div>
         </header>
 
@@ -94,7 +94,7 @@ export default function Layout({ children, title, description }) {
 
         <footer className="site-footer">
           <div className="container site-footer-inner">
-            <p className="footer-copy">© {new Date().getFullYear()} 280CharsArentEnough</p>
+            <p className="footer-copy">© {new Date().getFullYear()} Open to Interpretation</p>
             <nav className="footer-links" aria-label="External links">
               <a href="https://github.com/Atharva2099" target="_blank" rel="noreferrer">GitHub</a>
               <a href="https://huggingface.co/Atharva2099" target="_blank" rel="noreferrer">HuggingFace</a>

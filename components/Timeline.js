@@ -15,7 +15,8 @@ export default function PostGrid({ posts }) {
         const formattedDate = new Date(post.date).toLocaleDateString('en-US', {
           month: 'short',
           day: 'numeric',
-          year: 'numeric'
+          year: 'numeric',
+          timeZone: 'UTC'
         });
 
         const isResearch = post.type === 'research';

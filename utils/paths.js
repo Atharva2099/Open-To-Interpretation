@@ -4,7 +4,7 @@ export function getAssetPath(path) {
   // If it's an absolute URL, return as is
   if (path.startsWith('http')) return path;
   
-  const basePath = process.env.NODE_ENV === 'production' ? '/280CharsArentEnough' : '';
+  const basePath = process.env.NODE_ENV === 'production' ? '/Open-To-Interpretation' : '';
   return `${basePath}${path.startsWith('/') ? path : `/${path}`}`;
 }
 

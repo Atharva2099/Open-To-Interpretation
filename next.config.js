@@ -4,8 +4,8 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  basePath: process.env.NODE_ENV === 'production' ? '/280CharsArentEnough' : '',
-  assetPrefix: process.env.NODE_ENV === 'production' ? '/280CharsArentEnough' : '',
+  basePath: process.env.NODE_ENV === 'production' ? '/Open-To-Interpretation' : '',
+  assetPrefix: process.env.NODE_ENV === 'production' ? '/Open-To-Interpretation' : '',
   trailingSlash: true,
   // Disable API routes
   rewrites: () => [],

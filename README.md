@@ -1,12 +1,13 @@
-# 280CharsArentEnough
+# Open to Interpretation
 
-## A Digital Garden of Tech Thoughts and Explorations
+## Notes on mechanistic interpretability
 
 ### Overview
-280CharsArentEnough is a personal blog that goes beyond the character limits of social media. This digital space is dedicated to in-depth explorations of technology, programming, artificial intelligence, and personal software engineering experiences.
+Open to Interpretation is a personal blog about mechanistic interpretability. It was previously called 280CharsArentEnough, and the older posts on machine learning, systems and algorithms are still here.
 
 ### What You'll Find
 The blog covers a diverse range of topics, including:
+- Mechanistic Interpretability
 - Software Development
 - Machine Learning and AI
 - Programming Tutorials
@@ -31,7 +32,7 @@ The blog covers a diverse range of topics, including:
 The blog is designed with readability and knowledge sharing in mind. Each post is carefully crafted to provide insights, technical depth, and personal perspective on complex technical topics.
 
 ### Explore the Blog
-Visit the live site: [280CharsArentEnough](https://atharva2099.github.io/280CharsArentEnough)
+Visit the live site: [Open to Interpretation](https://atharva2099.github.io/Open-To-Interpretation/)
 
 ### About the Author
 A passionate software engineer and tech enthusiast who believes in learning by doing and sharing knowledge through detailed, practical explorations.

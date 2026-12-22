@@ -6,4 +6,4 @@ Disallow: /admin/
 Disallow: /private/
 
 # Add your sitemap if you have one
-Sitemap: https://atharva2099.github.io/280CharsArentEnough/sitemap.xml
+Sitemap: https://atharva2099.github.io/Open-To-Interpretation/sitemap.xml
